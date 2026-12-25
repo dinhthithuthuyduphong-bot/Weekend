@@ -299,28 +299,28 @@ const playAt=c=>{const a=S.a,h=a.hoc,n=c.hrs*60,tr=anTruoc(a)&&c.an;let e=c.slot
  if(isHoc(a)&&s<h.e+c.tr&&(isOT(a)||s+n>h.s-h.tr-h.som))s=h.e+c.tr+(tr?70:0);
  if(c.slot==='toi'){if(isHoc(a)&&h.tr&&h.e>=930&&h.e<=1080)s=h.e+c.tr+(c.an?70:0);s=Math.min(s,a.sleep-30-c.tr-n)}return[s,s+n]};
 function spots(a){
- const c=a.choi,co=nhom(a).some(g=>g.ai?.includes('con')),chon=c.cho&&find('choi',c.cho),ok=(x,khu,tui)=>(x===chon||!a.che?.includes(x.n))&&(!c.muc.length||c.muc.includes(x.c))&&(!khu||x.khu[0]===khu||x.khu[0]==='Nhiều nơi')&&(!tui||(x.lo??0)<=tui)&&(x===chon||openAt(gio(x),playAt(c)[0]-10,playAt(c)[1]+20))&&(co||!TREEM.test(x.d))&&(a.nhom?.length||!a.gu||!CANNHOM.test(x.n+x.d))&&!(/đến thứ Bảy/.test(x.d)&&[0,1].includes(cur().getDay()))&&(!a.gu||lau(x)<=c.hrs*60);
+ const c=a.choi,co=nhom(a).some(g=>g.ai?.includes('con')),chon=c.cho&&find('choi',c.cho),ok=(x,khu,tui)=>(x===chon||!a.che?.includes(x.n))&&(!c.muc.length||c.muc.includes(x.c))&&(!khu||x.khu[0]===khu||x.khu[0]==='Nhiều nơi')&&(!tui||(x.lo??0)<=tui)&&(x===chon||openAt(gio(x),playAt(c)[0]-10,playAt(c)[1]+20))&&(co||!TREEM.test(x.d))&&(a.nhom?.length||!a.gu||!CANNHOM.test(x.n+x.d))&&!(/đến thứ Bảy/.test(x.d)&&[0,1].includes(cur().getDay()))&&(!a.gu||lau(x)<=c.hrs*60)&&!(lau(x)>=240&&isHoc(a)&&x!==chon);
  let r=L.choi.filter(x=>ok(x,c.khu,c.tui)),wide='';
  if(!r.length){r=L.choi.filter(x=>ok(x,'',c.tui));wide='Khu này chưa có chỗ hợp, nên app gợi ý thêm khu khác.'}
  if(!r.length){r=L.choi.filter(x=>ok(x,'',0));wide='Chưa có chỗ vừa túi tiền, đây là các chỗ gần đúng nhất.'}
  if(!r.length){r=L.choi.filter(x=>!c.muc.length||c.muc.includes(x.c));wide='Các chỗ này có thể đóng cửa vào giờ bạn chọn, nhớ xem lại giờ.'}
- if(a.gu){const l=nhom(a),v=new Map(r.map(x=>[x,gop(l.map(g=>hopCho(g,x)))*2+luuCu().includes('choi:'+x.n)*3+(anh(x.n)?1.5:0)+rnd(a,x.n)%100/33]));return{r:r.sort((x,y)=>v.get(y)-v.get(x)),wide}}
+ if(a.gu){const l=nhom(a),v=new Map(r.map(x=>[x,gop(l.map(g=>hopCho(g,x)))*2+luuCu().includes('choi:'+x.n)*3+(anh(x.n)?1.5:0)+Math.min(toiDa(x),c.hrs*60)/60*1.2+rnd(a,x.n)%100/33]));return{r:r.sort((x,y)=>v.get(y)-v.get(x)),wide}}
  return{r:r.sort((x,y)=>luuCu().includes('choi:'+y.n)-luuCu().includes('choi:'+x.n)||rnd(a,x.n)-rnd(a,y.n)),wide};
 }
 // đi nhóm: ghé thêm chỗ cho người chưa được chỗ đầu tiên chiều ý
 function tour(a,p){
- const l=nhom(a),R=[p,...(a.giu?.g||[]).map(n=>find('choi',n)).filter(x=>x&&x!==p)],max=Math.min(3,l.length,Math.floor(a.choi.hrs));if(max<2)return them(R);
+ const l=nhom(a),R=[p,...(a.giu?.g||[]).map(n=>find('choi',n)).filter(x=>x&&x!==p)],max=Math.min(2,l.length,Math.floor(a.choi.hrs));if(max<2)return them(R);
  const vua=x=>[...R,x].reduce((s,y)=>s+lau(y)+15,-15)<=a.choi.hrs*60;
- const all=spots(a).r.filter(x=>gan(x.khu[0],p.khu[0])>=0);
+ const all=spots(a).r.filter(x=>gan(x.khu[0],p.khu[0])>=2);
  while(R.length<max){
   const thieu=l.filter(g=>g.thich.length&&!R.some(x=>hopGu(g,tags(x))>0));if(!thieu.length)break;
   const v=x=>thieu.reduce((s,g)=>s+Math.max(0,hopGu(g,tags(x))),0)*2+Math.min(0,...l.map(g=>hopGu(g,tags(x))))*2+(x.khu[0]===p.khu[0]?2:0);
   const r=all.filter(x=>!R.includes(x)&&vua(x)&&thieu.some(g=>hopGu(g,tags(x))>0)&&v(x)>0).sort((x,y)=>v(y)-v(x));if(!r.length)break;
   R.push(r[(a.swap['g'+R.length]||0)%r.length])}
  return them(R);
- // chỗ đi nhanh hết thì ghé thêm một chỗ gần đó
- function them(R){while(a.gu&&a.choi.an!==undefined&&R.length<3&&R.reduce((s,x)=>s+toiDa(x)+15,-15)<a.choi.hrs*60-20){
-  const r=spots(a).r.filter(x=>!R.includes(x)&&gan(x.khu[0],p.khu[0])>=2&&x.khu[0]!=='Nhiều nơi'&&!(/^Cà phê/.test(x.c)&&R.some(y=>/^Cà phê/.test(y.c)))&&[...R,x].reduce((s,y)=>s+lau(y)+15,-15)<=a.choi.hrs*60).map((x,i)=>[x,i-(x.khu[0]===p.khu[0]?12:0)]).sort((x,y)=>x[1]-y[1]).slice(0,8);
+ // một ngày một chỗ là đủ; chỉ khi chỗ đó đi chừng một tiếng là hết thì ghé thêm đúng một chỗ cùng khu
+ function them(R){while(a.gu&&a.choi.an!==undefined&&R.length<2&&toiDa(p)<=60&&a.choi.hrs>=2){
+  const r=spots(a).r.filter(x=>!R.includes(x)&&x.khu[0]===p.khu[0]&&x.khu[0]!=='Nhiều nơi'&&toiDa(x)>60&&!(/^Cà phê/.test(x.c)&&R.some(y=>/^Cà phê/.test(y.c)))&&[...R,x].reduce((s,y)=>s+lau(y)+15,-15)<=a.choi.hrs*60).map((x,i)=>[x,i-(x.khu[0]===p.khu[0]?12:0)]).sort((x,y)=>x[1]-y[1]).slice(0,8);
   if(!r.length)break;R.push(r[(a.swap['g'+R.length]||0)%r.length][0])}return R}}
 function dishes(a){
  const K=kieng(a);
@@ -564,7 +564,7 @@ function noi(id){const a=S.a,c=a.choi;
  if(id==='viec')return a.ra==='nha'?'Ở nhà hả? Cuối cùng cũng có người hiểu tui.':'Còn dư giờ kìa. Nằm cũng tính là một việc.';
  if(id==='bua')return isOT(a)?'Làm cả buổi rồi, ăn cho đáng.':'Câu cuối. Câu duy nhất tui quan tâm.';return''}
 // việc gợi ý, việc hợp gu lên trước. tu=1: chỉ lấy việc app được tự đề xuất
-const viecL=(a,tu)=>Object.keys(MOODS).filter(k=>!MOODS[k].cu||a.moods.includes(k)).flatMap(k=>MOODS[k].a.map((x,i)=>({k,i,n:x[0],d:hopGu(a.gu,(GVIEC[x[0]]||'').split(' ')),on:a.moods.includes(k)&&a.det[k].i===i&&!a.det[k].txt.trim()}))).filter(v=>v.on||v.d>=0&&!(tu&&(CAN[v.n]&&!a.gu?.ai?.includes(CAN[v.n])||RANGOAI.includes(v.n)&&(a.ra==='nha'||isOT(a)&&a.sau==='nha')))).map(v=>({...v,o:v.d*2+rnd(a,v.n)%100/25})).sort((x,y)=>y.o-x.o);
+const viecL=(a,tu)=>Object.keys(MOODS).filter(k=>!MOODS[k].cu||a.moods.includes(k)).flatMap(k=>MOODS[k].a.map((x,i)=>({k,i,n:x[0],d:hopGu(a.gu,(GVIEC[x[0]]||'').split(' ')),on:a.moods.includes(k)&&a.det[k].i===i&&!a.det[k].txt.trim()}))).filter(v=>v.on||v.d>=0&&!(tu&&(CAN[v.n]&&!a.gu?.ai?.includes(CAN[v.n])||RANGOAI.includes(v.n)&&(a.ra==='nha'||isChoi(a)||isOT(a)&&a.sau==='nha')))).map(v=>({...v,o:v.d*2+rnd(a,v.n)%100/25})).sort((x,y)=>y.o-x.o);
 const cauViec=a=>a.moods.map(k=>{const x=a.det[k];return`<p class="cau">${esc(x.txt.trim()||MOODS[k].a[x.i][0])} khoảng ${MENH('hrs',[1,1.5,2,3,4].map(n=>[k+'|'+n,dur(n*60)]),k+'|'+x.hrs,'Trong bao lâu',k)}, vào ${MENH('slot',Object.entries(SLOT).map(([v,n])=>[k+'|'+v,n.toLowerCase()]),k+'|'+x.slot,'Vào lúc nào',k)}.</p>`}).join('');
 function viec(){const a=S.a,l=viecL(a,!S.het),r=S.het?l:l.filter((v,i)=>i<9||v.on),own=a.moods.map(k=>a.det[k].txt).find(Boolean)||'';
  return`<div class="lng ba">${r.map((v,i)=>press('viec',v.k+'|'+v.i,v.on,gl(IGU[(GVIEC[v.n]||'').split(' ')[0]]||IM[v.k]||'ball')+v.n,'mt chon t'+i%6)).join('')}</div>
@@ -635,7 +635,7 @@ function nhaRa(){const a=S.a,c=a.choi;a.che??=[];a.chot??={};S.vua=null;if(a.goc
 const maLuu=(o,n)=>find(o==='cho'||/^g\d/.test(o)?'choi':'an',n)&&(o==='cho'||/^g\d/.test(o)?'choi:':'an:')+n;
 function boChot(o,n){const c=S.a.chot;if(/^g\d/.test(o))c.g=(c.g||[]).filter(x=>x!==n);else delete c[o];const m=maLuu(o,n);if(m)S.like=S.like.filter(x=>x!==m)}
 // chỗ chính phải ăn khớp với mấy chỗ ghé thêm đã chốt: cùng hướng và đủ giờ
-function choVua(G,ok){const a=S.a,c=a.choi,cu=c.cho,g0=a.giu.g,r=spots(a).r.filter(x=>!G.includes(x)&&ok(x));if(!G.length)return r[0];
+function choVua(G,ok){const a=S.a,c=a.choi,cu=c.cho,g0=a.giu.g,R0=spots(a).r.filter(x=>!G.includes(x));if(!G.length)return R0.find(ok);const r=R0.filter(ok);
  a.giu.g=G.map(x=>x.n);const x=r.filter(x=>G.every(y=>gan(x.khu[0],y.khu[0])>=0)&&[x,...G].reduce((s,y)=>s+lau(y)+15,-15)<=c.hrs*60).slice(0,40).find(x=>{c.cho=x.n;const T=build().out?.T||[];return G.every(y=>T.includes(y))});c.cho=cu;a.giu.g=g0;return x}
 // sau khi xếp lại, chỗ chính mới vẫn phải hợp với chỗ ghé đã chốt
 function khopCho(){const a=S.a,c=a.choi,G=(a.chot.g||[]).map(n=>find('choi',n)).filter(Boolean);if(!isChoi(a)||c.cho||!G.length)return;const x=choVua(G,()=>true);if(x){a.goc={cho:null,mon:c.mon};c.cho=x.n}}
@@ -643,8 +643,9 @@ function neDi(o){const a=S.a,truoc=clone(a),like=[...S.like],p=build(),co=giuYen
  const bai=p.ev.find(e=>(e.sw||e.f||(e.meal&&'m'+e.meal))===o);if(bai)delete a.done[bai.s];boChot(o,n);a.che=[...a.che.filter(x=>x!==n),n];
  const thu=()=>{
   if(o==='cho'){const T=co.g.map(x=>find('choi',x)),G=T.filter(x=>daChot('g1',x.n)),mon=a.chot.mon||a.goc.mon,md=mon&&find('an',mon),gm=(d,x)=>gan(venue(d,x.khu[0],1080)?.khu||'',x.khu[0]);c.cho=null;
-   const x=choVua(G,x=>x.n!==n&&!co.g.includes(x.n)&&(!md||!md.q.length||gm(md,x)>=0))||choVua(G,x=>x.n!==n&&!co.g.includes(x.n))||find('choi',n);c.cho=x.n;
-   let tg=lau(x);a.giu.g=T.filter(y=>{const ok=G.includes(y)||gan(y.khu[0],x.khu[0])>=2&&tg+lau(y)+15<=c.hrs*60;if(ok)tg+=lau(y)+15;return ok}).map(y=>y.n);
+   const bua=o=>Object.keys(o).filter(k=>/^m(sang|trua|toi)$/.test(k)).sort().join(),b0=bua(co),giuBua=x=>{const c0=c.cho;c.cho=x.n;const r=bua(dangCo(build()))===b0;c.cho=c0;return r},hopLe=x=>x.n!==n&&!co.g.includes(x.n)&&(!md||!md.q.length||gm(md,x)>=0);
+   let dem=0;const x=choVua(G,x=>hopLe(x)&&dem<40&&(dem++,giuBua(x)))||choVua(G,hopLe)||choVua(G,x=>x.n!==n&&!co.g.includes(x.n))||find('choi',n);c.cho=x.n;
+   let tg=lau(x);a.giu.g=T.filter(y=>{const ok=G.includes(y)||(toiDa(x)<=60||nhom(a).length>1)&&gan(y.khu[0],x.khu[0])>=2&&tg+lau(y)+15<=c.hrs*60;if(ok)tg+=lau(y)+15;return ok}).map(y=>y.n);
    const d=co.mon&&find('an',co.mon);if(d&&!mon&&d.q.length&&gm(d,x)<2)c.mon=null}
   else if(o==='mon'){c.mon=null;const l=dishes(a).filter(x=>x.n!==n);c.mon=(l[0]||find('an',n)).n}
   else if(g)a.giu.g=co.g.filter(x=>x!==n);
@@ -742,7 +743,7 @@ const DO={
  lac2(){document.getElementById('mung').close();if(S.scr==='res'&&S.a.dai&&Object.values(S.a.chot||{}).some(x=>x.length))return lacTiep();S.vua=null;const r=n=>Math.floor(Math.random()*n),luu=S.plans[S.day];S.a=fresh();const a=S.a,c=a.choi;a.hoi=0;a.dai=1;a.lk=[...S.like];a.ra=r(3)?'choi':'nha';a.diet=false;
   DO.luck();const m=a.moods[0];if(a.ra==='choi'){c.slot=['sang','chieu','toi'][r(3)];c.hrs=2+r(2);a.det[m].slot=c.slot==='sang'?'chieu':'sang';const l=spots(a).r;c.cho=l[r(Math.min(8,l.length))].n;const d=dishes(a);c.mon=d.length?d[r(Math.min(12,d.length))].n:null}
   else a.det[m].slot=['sang','chieu'][r(2)];
-  const k=['nau','quan','ve'];a.mot=1;a.bua={sang:k[r(3)],trua:k[1+r(2)],toi:k[r(3)]};S.cu=luu?clone(luu):null;S.step=0;S.scr='res';keep();quay();return 1},
+  const k=['nau','quan','ve'];a.mot=1;{const h=()=>r(3)?'nau':'ve';a.bua={sang:h(),trua:h(),toi:h()};if(a.ra!=='choi')a.bua[['trua','toi'][r(2)]]=k[r(3)]}S.cu=luu?clone(luu):null;S.step=0;S.scr='res';keep();quay();return 1},
  lay(){S.a=old(clone(S.cu));S.cu=null;keep();return 1},
  quet(v){const id=steps()[S.step],g=guCua(S.scr==='gu'?'me':id==='so'?'a':id.slice(3)),K=theGu(),k=K[S.the||0]?.[1];if(!k)return;g.thich=g.thich.filter(x=>!k.includes(x));g.ghet=g.ghet.filter(x=>!k.includes(x));if(+v)g[v>0?'thich':'ghet'].push(...k);S.the=(S.the||0)+1;reset();if(S.the>=K.length)return DO.fwd()},
  choc(){const b=document.querySelector('.uon');S.choc=((S.choc??-1)+1)%CHOC.length;document.getElementById('choc').textContent=CHOC[S.choc];b.classList.remove('dau');void b.offsetWidth;b.classList.add('dau');return 2},
