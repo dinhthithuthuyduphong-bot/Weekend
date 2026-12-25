@@ -298,18 +298,26 @@ const eatAt={sang:705,chieu:1065,toi:1080};
 const playAt=c=>{const a=S.a,h=a.hoc,n=c.hrs*60,tr=anTruoc(a)&&c.an;let e=c.slot==='sang'?(c.an?695:690):1055,s=c.slot==='toi'?1165:c.slot==='chieu'&&anTruoc(a)?790:Math.max(e-n,a.wake+75+c.tr);
  if(isHoc(a)&&s<h.e+c.tr&&(isOT(a)||s+n>h.s-h.tr-h.som))s=h.e+c.tr+(tr?70:0);
  if(c.slot==='toi'){if(isHoc(a)&&h.tr&&h.e>=930&&h.e<=1080)s=h.e+c.tr+(c.an?70:0);s=Math.min(s,a.sleep-30-c.tr-n)}return[s,s+n]};
+// Đã đi nhà hàng thì thôi cà phê, thôi đi dạo chỗ khác
+const phu=x=>/^(Cà phê|Chụp hình)/.test(x.c)||x.c!=='Trải nghiệm'&&toiDa(x)<=60||/^công viên/i.test(x.n)||/^(Sách|Nhạc)/.test(x.c)&&/coffee|cafe|kafe|cà phê/i.test(x.n);
+const coQuan=a=>!!(isChoi(a)&&a.choi.an||Object.values(a.bua||{}).includes('quan'));
+// chưa ai chọn thì xem gu: hợp cà phê, đi dạo hơn thì ăn ở nhà, còn lại thì đi chơi rồi ăn nhà hàng
+const coChot=a=>Object.values(a.chot||{}).some(x=>x.length); // đã Like cái gì thì giữ nguyên kiểu đi
+function tuAn(){const a=S.a,c=a.choi;if(!isChoi(a)||c.anTay||c.muc.length||c.cho||coChot(a))return;c.an=0;c.an=Object.values(a.bua||{}).includes('quan')||!phu(spots(a).r[0])?1:0}
+// chỗ app tự gợi ý mà trùng luật nhà hàng thì chọn lại; chỗ bạn tự bấm hay đã Like thì để yên
+function khopQuan(){const a=S.a,c=a.choi,x=c.cho&&find('choi',c.cho);if(!isChoi(a)||!coQuan(a))return;a.giu={...a.giu,g:[...(a.chot?.g||[])]};if(x&&phu(x)&&!c.choTay&&a.chot?.cho!==c.cho&&!c.muc.includes(x.c)){c.cho=null;if(a.goc)a.goc.cho=null;delete a.giu.cho}}
 function spots(a){
- const c=a.choi,co=nhom(a).some(g=>g.ai?.includes('con')),chon=c.cho&&find('choi',c.cho),ok=(x,khu,tui)=>(x===chon||!a.che?.includes(x.n))&&(!c.muc.length||c.muc.includes(x.c))&&(!khu||x.khu[0]===khu||x.khu[0]==='Nhiều nơi')&&(!tui||(x.lo??0)<=tui)&&(x===chon||openAt(gio(x),playAt(c)[0]-10,playAt(c)[1]+20))&&(co||!TREEM.test(x.d))&&(a.nhom?.length||!a.gu||!CANNHOM.test(x.n+x.d))&&!(/đến thứ Bảy/.test(x.d)&&[0,1].includes(cur().getDay()))&&(!a.gu||lau(x)<=c.hrs*60)&&!(lau(x)>=240&&isHoc(a)&&x!==chon);
+ const c=a.choi,co=nhom(a).some(g=>g.ai?.includes('con')),chon=c.cho&&find('choi',c.cho),nq=coQuan(a),ok=(x,khu,tui)=>(x===chon||!a.che?.includes(x.n)&&!(nq&&phu(x)&&!c.muc.includes(x.c)))&&(!c.muc.length||c.muc.includes(x.c))&&(!khu||x.khu[0]===khu||x.khu[0]==='Nhiều nơi')&&(!tui||(x.lo??0)<=tui)&&(x===chon||openAt(gio(x),playAt(c)[0]-10,playAt(c)[1]+20))&&(co||!TREEM.test(x.d))&&(a.nhom?.length||!a.gu||!CANNHOM.test(x.n+x.d))&&!(/đến thứ Bảy/.test(x.d)&&[0,1].includes(cur().getDay()))&&(!a.gu||lau(x)<=c.hrs*60)&&!(lau(x)>=240&&isHoc(a)&&x!==chon);
  let r=L.choi.filter(x=>ok(x,c.khu,c.tui)),wide='';
  if(!r.length){r=L.choi.filter(x=>ok(x,'',c.tui));wide='Khu này chưa có chỗ hợp, nên app gợi ý thêm khu khác.'}
  if(!r.length){r=L.choi.filter(x=>ok(x,'',0));wide='Chưa có chỗ vừa túi tiền, đây là các chỗ gần đúng nhất.'}
- if(!r.length){r=L.choi.filter(x=>!c.muc.length||c.muc.includes(x.c));wide='Các chỗ này có thể đóng cửa vào giờ bạn chọn, nhớ xem lại giờ.'}
+ if(!r.length){r=L.choi.filter(x=>c.muc.length?c.muc.includes(x.c):!nq||!phu(x));wide='Các chỗ này có thể đóng cửa vào giờ bạn chọn, nhớ xem lại giờ.'}
  if(a.gu){const l=nhom(a),v=new Map(r.map(x=>[x,gop(l.map(g=>hopCho(g,x)))*2+luuCu().includes('choi:'+x.n)*3+(anh(x.n)?1.5:0)+Math.min(toiDa(x),c.hrs*60)/60*1.2+rnd(a,x.n)%100/33]));return{r:r.sort((x,y)=>v.get(y)-v.get(x)),wide}}
  return{r:r.sort((x,y)=>luuCu().includes('choi:'+y.n)-luuCu().includes('choi:'+x.n)||rnd(a,x.n)-rnd(a,y.n)),wide};
 }
 // đi nhóm: ghé thêm chỗ cho người chưa được chỗ đầu tiên chiều ý
 function tour(a,p){
- const l=nhom(a),R=[p,...(a.giu?.g||[]).map(n=>find('choi',n)).filter(x=>x&&x!==p)],max=Math.min(2,l.length,Math.floor(a.choi.hrs));if(max<2)return them(R);
+ const l=nhom(a),R=[p,...(a.giu?.g||[]).map(n=>find('choi',n)).filter(x=>x&&x!==p)],max=Math.min(2,l.length,Math.floor(a.choi.hrs));if(coQuan(a))return R;if(max<2)return them(R);
  const vua=x=>[...R,x].reduce((s,y)=>s+lau(y)+15,-15)<=a.choi.hrs*60;
  const all=spots(a).r.filter(x=>gan(x.khu[0],p.khu[0])>=2);
  while(R.length<max){
@@ -414,7 +422,7 @@ function build(){
   if(di&&free1.some(([x,y])=>x<=di.s-30-a.ngoai.tr&&y>=di.s)){take(di.s-30-a.ngoai.tr,di.s-30,{n:'Đi ra quán'});take(di.s-30,di.s,{n:name+': '+thuong(d.n),main:1,tone:5,dish:d,ven:v,f:'m'+k});continue}
   // đi chơi về trễ mà tối ăn quán thì ăn xong mới về nhà
   const ve=k==='toi'&&d&&mode==='quan'&&ev.find(e=>e.n==='Về nhà'&&e.tone===4&&e.s>=960&&e.s<=1200),n3=ve?ve.e-ve.s:0;
-  if(ve&&free1.some(([x,y])=>x===ve.e&&y>=Math.max(1035,ve.s)+15+len+n3)){ev.splice(ev.indexOf(ve),1);free1.find(x=>x[0]===ve.e)[0]=ve.s;if(ve.s<1035){take(ve.s,1035,{n:'Dạo loanh quanh cho tới giờ ăn',tone:4});ve.s=1035}take(ve.s,ve.s+15,{n:'Ghé quán ăn'});take(ve.s+15,ve.s+15+len,{n:name+': '+thuong(d.n),main:1,tone:5,dish:d,ven:v,f:'m'+k});take(ve.s+15+len,ve.s+15+len+n3,{n:'Về nhà',tone:4});continue}
+  if(ve&&free1.some(([x,y])=>x===ve.e&&y>=Math.max(1035,ve.s)+15+len+n3)){ev.splice(ev.indexOf(ve),1);free1.find(x=>x[0]===ve.e)[0]=ve.s;if(ve.s<1035){take(ve.s,1035,{n:'Ngồi nghỉ, chờ tới giờ ăn',tone:4});ve.s=1035}take(ve.s,ve.s+15,{n:'Ghé quán ăn'});take(ve.s+15,ve.s+15+len,{n:name+': '+thuong(d.n),main:1,tone:5,dish:d,ven:v,f:'m'+k});take(ve.s+15+len,ve.s+15+len+n3,{n:'Về nhà',tone:4});continue}
   if(ghe===k){const n2=pre+len+h0.tr;if(d&&!got[k+'x']&&free1.some(([x,y])=>x<=tan&&y>=tan+n2)){take(tan,tan+pre,{n:'Ghé quán ăn'});take(tan+pre,tan+pre+len,{n:name+': '+thuong(d.n),main:1,tone:5,dish:d,ven:v,f:'m'+k});take(tan+pre+len,tan+n2,{n:'Về nhà',tone:1});continue}take(tan,tan+h0.tr,{n:'Về nhà',tone:1})}
   let s=near(w-pre,pre+len+post,Math.min(lo,W+30)===W+30?W+30:lo-pre,hi+post);
   if(s!==null&&(pre||post)){
@@ -443,7 +451,7 @@ function build(){
   for(let i=0;i<parts;i++){const q=i===parts-1?e:s+Math.round((e-s)/2/15)*15,k=slotOf(p),ranh=x=>`Rảnh ${dur(q-p)}, muốn thì ${x}`;
    if(q-p<25)ev.push({s:p,e:q,n:'Nghỉ một chút'});
    else if(k==='toi'&&prep&&!a.swap['f'+p]){prep=false;ev.push({s:p,e:q,n:ranh('soạn đồ cho thứ Hai'),f:'f'+p})}
-   else{const P=TRONG[k].filter(([n])=>!(n==='đi dạo'&&(p>1230||isChoi(a)))&&!(/hình vừa chụp/.test(n)&&!isChoi(a))).map(([n,t])=>({n,t:t.split(' ').filter(Boolean),v:hopGu(a.gu,t.split(' '))+rnd(a,n)%100/45})).filter(x=>x.v>-1).sort((x,y)=>y.v-x.v);
+   else{const P=TRONG[k].filter(([n])=>!(/đi dạo|đi bộ/.test(n)&&(p>1230||isChoi(a)||coQuan(a)))&&!(/hình vừa chụp/.test(n)&&!isChoi(a))).map(([n,t])=>({n,t:t.split(' ').filter(Boolean),v:hopGu(a.gu,t.split(' '))+rnd(a,n)%100/45})).filter(x=>x.v>-1).sort((x,y)=>y.v-x.v);
     const M=P.filter(x=>!used.has(x.n)&&!x.t.some(y=>used.has(y))),l=M.length?M:P,x=l[(a.swap['f'+p]||0)%l.length];used.add(x.n);x.t.forEach(y=>used.add(y));ev.push({s:p,e:q,n:ranh(x.n),f:'f'+p})}
    p=q}}
  ev.sort((p,q)=>p.s-q.s);
@@ -585,8 +593,8 @@ function ask(){
   h=`<p class="cau">${a.nhom.length?'Tụi mình':'Mình'} đi ${MENH('cslot',Object.entries(SLOT).map(([v,n])=>[v,n.toLowerCase()]),c.slot,'Vào lúc nào')}, chơi khoảng ${MENH('chrs',[1,1.5,2,3,4].map(n=>[n,dur(n*60)]),c.hrs,'Chơi trong bao lâu')}.</p>
   ${mo('kieuchoi','Đổi kiểu chơi, túi tiền, khu vực',c.muc.length?esc(c.muc.join(', ')):'',`<fieldset><legend>Đi để làm gì? Bỏ trống thì app chọn theo gu.</legend><div class="row">${cats('choi').map(k=>press('muc',k,c.muc.includes(k),k)).join('')}</div></fieldset>
   <p class="cau">Mỗi khoản ${MENH('tui',[[50,'tới 50 nghìn'],[150,'tới 150 nghìn'],[300,'tới 300 nghìn'],[0,'bao nhiêu cũng được']],c.tui,'Túi tiền cho mỗi khoản, một người')} một người, ở ${MENH('ckhu',[['','khu nào cũng được'],...khu.map(k=>[k,k])],c.khu,'Khu vực')}, đi đường ${MENH('ctr',TR.map(n=>[n,dur(n)]),c.tr,'Đi đường một lượt')}.</p>`)}
+  <fieldset><legend>Có đi ăn nhà hàng không?</legend><div class="row">${press('can',1,c.an,'Có, gợi ý món')}${press('can',0,!c.an,'Không, về nhà ăn')}</div><p class="small">${c.an?'Ăn nhà hàng rồi thì tui không rủ thêm cà phê hay đi dạo.':'Không ăn nhà hàng thì có thể đi cà phê, đi dạo.'}</p></fieldset>
   <fieldset><legend>Chỗ chơi</legend>${wide?`<p class="note" style="margin:0 0 10px">${wide}</p>`:''}<div class="pl">${pick(r,c.cho||r[0].n,c.pg,'cho')}</div>${r.length>4?'<button class="ic" data-a="pg">Xào bài, ra chỗ khác</button>':''}${(t=>t.length>1?`<p class="note">${a.nhom.length?'Để ai cũng được chiều, plan sẽ ghé':'Chỗ này đi nhanh hết, nên ghé luôn'}: ${t.map(x=>esc(x.n)).join(', rồi ')}.</p>`:'')(tour(a,find('choi',c.cho)||r[0]))}</fieldset>
-  <fieldset><legend>Ăn ngoài luôn không?</legend><div class="row">${press('can',1,c.an,'Có, gợi ý món')}${press('can',0,!c.an,'Không, về nhà ăn')}</div></fieldset>
   ${c.an?`<label for="kieu">Thèm kiểu gì?<select id="kieu" data-c="kieu"><option value="">Gì cũng được</option>${cats('an').map(k=>`<option ${c.kieu===k?'selected':''}>${k}</option>`).join('')}</select></label><fieldset><legend>Món ăn</legend><div class="pl">${pick(dl,c.mon||dl[0]?.n,c.pm,'mon1')}</div>${dl.length>4?'<button class="ic" data-a="pm">Xào bài, ra món khác</button>':''}</fieldset>`:''}`}
  else if(id==='viec'){q=isOT(a)?'OT xong, ở nhà làm gì?':a.ra==='nha'?'Ở nhà thì làm gì?':'Thời gian còn lại làm gì đây?';h=`<p>Chọn một hoặc hai việc. <button class="ic" data-a="luck">Lười nghĩ, bốc giúp tôi</button></p>${viec()}`}
  else{a.bua??={sang:'nau',trua:'nau',toi:'nau'};const b=S.body,o=a.ngoai,B=a.bua,all=B&&['nau','quan','ve'].find(m=>Object.values(B).every(x=>x===m)),any=B&&Object.values(B).some(x=>x!=='nau'),khu=[...new Set(L.an.flatMap(x=>x.khu))].filter(k=>k&&k!=='Nhiều nơi').sort((x,y)=>x.localeCompare(y,'vi',{numeric:true}));q=isChoi(a)&&c.an?`Còn mấy bữa kia ăn sao?`:'Tự nấu hay ăn ngoài?';ok=!a.diet||!!energy().ok;
@@ -624,7 +632,7 @@ function mung(){const p=build(),d=document.getElementById('mung'),n=Object.value
  d.innerHTML=`<div class="box">${cuc(1)}<h2 tabindex="-1" autofocus>Ủa, xong hết thật hả?</h2><p>${v} việc, tính luôn vụ “${esc(thuong(thach(S.a)))}”. ${D(cur().getMonth()+1,cur().getDate())-new Date()>432e5?'Mà chưa tới ngày đó mà, tua nhanh dữ.':'Tui tưởng bạn bỏ ngang từ trưa rồi.'}</p><p class="small">${n===1?'Lần đầu trong năm 2027. Mở hàng đẹp.':`Lần thứ ${n} trong năm 2027. Coi chừng ghiền.`}</p><div class="row" style="justify-content:center"><button class="go" data-a="khoe" id="khoe">Khoe liền</button><button class="alt" data-a="dong">Thôi, đi ngủ</button></div></div>`;
  if(!d.open)d.showModal();giay(d)}
 // lắc lại nhưng chừa mấy bài đã Like
-function lacTiep(){const a=S.a;S.cu=clone(a);a.goc={cho:null,mon:null};nhaRa();const k=a.moods[0];a.seed=Math.floor(Math.random()*997);a.swap={};a.done={};a.xong=0;a.lk=[...S.like];if(!a.chot[k]){const sl=a.det[k].slot;for(const m of a.moods)delete a.chot[m];DO.luck();S.step=0;a.det[a.moods[0]].slot=sl}khopCho();keep();quay();return 1}
+function lacTiep(){const a=S.a;S.cu=clone(a);a.goc={cho:null,mon:null};nhaRa();const k=a.moods[0];a.seed=Math.floor(Math.random()*997);a.swap={};a.done={};a.xong=0;a.lk=[...S.like];if(!a.chot[k]){const sl=a.det[k].slot;for(const m of a.moods)delete a.chot[m];DO.luck();S.step=0;a.det[a.moods[0]].slot=sl}const cc=a.choi;if(isChoi(a)&&!coChot(a))cc.an=Math.random()<.5?1:0;khopCho();keep();quay();return 1}
 function hoiLac(){const d=document.getElementById('mung');d.innerHTML=`<div class="box">${cuc(.42,1)}<h2 tabindex="-1" autofocus>Tui lắc đại á nha</h2><p>Ra không đúng ý thì đừng có mà chê này chê kia. Muốn đúng ý thì trả lời vài câu, tui xếp đàng hoàng cho.</p><div class="row" style="justify-content:center"><button class="go" data-a="dang2">Thôi, xếp đàng hoàng</button><button class="alt" data-a="lac2">Hứa không chê, lắc đi</button></div></div>`;if(!d.open)d.showModal()}
 // tên đang nằm ở từng ô của bảng tin
 function dangCo(p){const o={g:(p.out?.T||[]).slice(1).map(x=>x.n)};if(p.out?.p){o.cho=p.out.p.n;if(p.out.d)o.mon=p.out.d.n}p.meals.forEach(m=>{if(BUA[m.k]&&!(m.out&&!m.how))o['m'+m.k]=m.n});S.a.moods.forEach(k=>o[k]=MOODS[k].a[S.a.det[k].i]?.[0]);return o}
@@ -734,14 +742,14 @@ function render(top){
 const moiGu=()=>{if(S.pref)S.a.gu=clone(S.pref);else if(!S.a.gu){S.a.gu=guMoi();S.a.hoi=1}S.a.nhom??=[]};
 const keep=()=>{S.plans[S.day]=clone(S.a);save()};
 const addMood=k=>{S.a.moods.push(k);S.a.det[k]??={i:-1,txt:'',hrs:2,slot:isHoc(S.a)?(S.a.hoc.s>=780&&!isOT(S.a)?'sang':S.a.hoc.e+S.a.hoc.tr>=1020?'toi':'chieu'):S.a.moods.length>1?'chieu':'sang'}};
-const flip=(A,v)=>{const i=A.indexOf(v);i<0?A.push(v):A.splice(i,1)},reset=()=>{const c=S.a.choi;c.cho=c.mon=null;c.pg=c.pm=0};
+const flip=(A,v)=>{const i=A.indexOf(v);i<0?A.push(v):A.splice(i,1)},reset=()=>{const c=S.a.choi;c.cho=c.mon=null;c.choTay=0;c.pg=c.pm=0};
 const DO={
  tab(v){S.scr=v;S.boc=null;return 1},
  // lắc: tự chọn hết, ra lịch cả ngày
  lac(){hoiLac();return 2},
  dang(){S.cu=null;S.mo={};S.het=0;S.the=S.da=0;S.a=fresh();S.step=0;S.scr='ask';return 1},
  lac2(){document.getElementById('mung').close();if(S.scr==='res'&&S.a.dai&&Object.values(S.a.chot||{}).some(x=>x.length))return lacTiep();S.vua=null;const r=n=>Math.floor(Math.random()*n),luu=S.plans[S.day];S.a=fresh();const a=S.a,c=a.choi;a.hoi=0;a.dai=1;a.lk=[...S.like];a.ra=r(3)?'choi':'nha';a.diet=false;
-  DO.luck();const m=a.moods[0];if(a.ra==='choi'){c.slot=['sang','chieu','toi'][r(3)];c.hrs=2+r(2);a.det[m].slot=c.slot==='sang'?'chieu':'sang';const l=spots(a).r;c.cho=l[r(Math.min(8,l.length))].n;const d=dishes(a);c.mon=d.length?d[r(Math.min(12,d.length))].n:null}
+  DO.luck();const m=a.moods[0];if(a.ra==='choi'){c.slot=['sang','chieu','toi'][r(3)];c.hrs=2+r(2);a.det[m].slot=c.slot==='sang'?'chieu':'sang';c.an=r(2);const l=spots(a).r;c.cho=l[r(Math.min(8,l.length))].n;const d=c.an?dishes(a):[];c.mon=d.length?d[r(Math.min(12,d.length))].n:null}
   else a.det[m].slot=['sang','chieu'][r(2)];
   const k=['nau','quan','ve'];a.mot=1;{const h=()=>r(3)?'nau':'ve';a.bua={sang:h(),trua:h(),toi:h()};if(a.ra!=='choi')a.bua[['trua','toi'][r(2)]]=k[r(3)]}S.cu=luu?clone(luu):null;S.step=0;S.scr='res';keep();quay();return 1},
  lay(){S.a=old(clone(S.cu));S.cu=null;keep();return 1},
@@ -758,8 +766,8 @@ const DO={
  ngu(v){const a=S.a;a.nhom.length=Math.min(a.nhom.length,v-1);while(a.nhom.length<v-1)a.nhom.push(guMoi());a.dem=1;reset();return DO.fwd()},
  ban(v){S.a.nhom[+steps()[S.step].slice(3)]=clone(S.ban[v]);reset();S.step++;return DO.fwd()},
  sv(v){const[w,f,k]=v.split('|'),g=guCua(w);if(f==='cay'||f==='veg')g[f]=g[f]?0:1;else if(f==='khong')g.khong=k;else if(f==='xoay'){const t=g.thich.includes(k)?1:g.ghet.includes(k)?-1:0;g.thich=g.thich.filter(x=>x!==k);g.ghet=g.ghet.filter(x=>x!==k);if(t===0)g.thich.push(k);else if(t>0)g.ghet.push(k)}else{flip(g[f]??=[],k);const o={thich:'ghet',ghet:'thich'}[f];if(o&&g[f].includes(k))g[o]=g[o].filter(x=>x!==k)}if(w==='me')save();else reset()},cach(v){S.a.bua=v==='rieng'?{sang:'nau',trua:'quan',toi:'nau'}:{sang:v,trua:v,toi:v}},nkieu(v){S.a.ngoai.kieu=v},nkhu(v){S.a.ngoai.khu=v},ckhu(v){S.a.choi.khu=v;reset()},ntui(v){S.a.ngoai.tui=+v},ntr(v){S.a.ngoai.tr=+v},htr(v){S.a.hoc.tr=+v},hsom(v){S.a.hoc.som=+v},
- muc(v){flip(S.a.choi.muc,v);reset()},tui(v){S.a.choi.tui=+v;reset()},cslot(v){S.a.choi.slot=v;reset()},chrs(v){S.a.choi.hrs=+v;reset()},ctr(v){S.a.choi.tr=+v},
- cho(v){S.a.choi.cho=v},mon1(v){S.a.choi.mon=v},pg(){S.a.choi.pg++;S.a.choi.cho=null;const r=spots(S.a).r;S.a.choi.cho=r[S.a.choi.pg*4%r.length].n},pm(){const c=S.a.choi;c.pm++;const r=dishes(S.a);c.mon=r[c.pm*4%r.length].n},can(v){S.a.choi.an=+v},
+ muc(v){const c=S.a.choi;flip(c.muc,v);reset();if(!c.anTay&&c.muc.length)c.an=c.muc.every(k=>/^(Cà phê|Chụp hình)/.test(k))?0:1;else tuAn()},tui(v){S.a.choi.tui=+v;reset()},cslot(v){S.a.choi.slot=v;reset()},chrs(v){S.a.choi.hrs=+v;reset()},ctr(v){S.a.choi.tr=+v},
+ cho(v){S.a.choi.cho=v;S.a.choi.choTay=1},mon1(v){S.a.choi.mon=v},pg(){S.a.choi.pg++;S.a.choi.cho=null;const r=spots(S.a).r;S.a.choi.cho=r[S.a.choi.pg*4%r.length].n},pm(){const c=S.a.choi;c.pm++;const r=dishes(S.a);c.mon=r[c.pm*4%r.length].n},can(v){S.a.choi.anTay=1;reset();S.a.choi.an=+v},
  viec(v){const[k,i]=v.split('|'),a=S.a,m=a.moods,x=a.det[k];if(m.includes(k)&&x.i==i&&!x.txt.trim())m.splice(m.indexOf(k),1);else{if(!m.includes(k)){if(m.length>1)m.pop();addMood(k)}a.det[k].i=+i;a.det[k].txt=''}},
  het(){S.het=S.het?0:1},vat(){S.vat=S.vat?0:1},
  luck(){const r=n=>Math.floor(Math.random()*n);S.a.moods=[];S.a.det={};const V=viecL(S.a,1),T=V.filter(x=>x.d>0),P=T.length&&Math.random()<.75?T:V,x=P[r(P.length)];addMood(x.k);S.a.det[x.k].i=x.i;S.step++;return 1},
@@ -771,8 +779,8 @@ const DO={
  diet(v){S.a.diet=v==='1'},goal(v){S.body.goal=v;save()},veg(){S.a.veg=S.a.veg?0:1},avoid(v){flip(S.a.avoid,v)},
  back(){S.step--;S.the=0;return 1},
  fwd(){const c=S.a.choi,id=steps()[S.step];S.the=0;S.nhay=1;if(id==='cho'){c.cho??=spots(S.a).r[0].n;if(c.an)c.mon??=dishes(S.a)[0]?.n;for(const g of S.a.nhom)if(g.ten.trim())S.ban[g.ten.trim()]=clone(g);save()}
-  if(id==='so2'){S.pref=clone(S.a.gu);S.a.veg=S.pref.veg;S.a.avoid=[...S.pref.avoid];S.a.hoi=0;S.step=0;S.da=2;save();return 1}if(S.step<steps().length-1)S.step++;else{const h=S.a.chot??={};for(const k of['cho','mon'])if(h[k]!==S.a.choi[k])delete h[k];nhaRa();S.a.swap={};S.a.done={};S.a.xong=0;S.a.lk=[...S.like];S.scr='res';S.cu=null;keep();quay()}return 1},
- edit(){moiGu();nhaRa();S.mo={};S.scr='ask';S.step=S.the=S.da=0;return 1},mix(){S.cu=clone(S.a);moiGu();nhaRa();S.a.seed+=1+Math.floor(Math.random()*7);S.a.swap={};S.a.done={};S.a.xong=0;S.a.lk=[...S.like];khopCho();keep();quay();return 1},swap(v){if(/^(m(sang|trua|toi)|g\d)$/.test(v))return neDi(v);S.a.swap[v]=(S.a.swap[v]||0)+1;keep()},
+  if(id==='so2'){S.pref=clone(S.a.gu);S.a.veg=S.pref.veg;S.a.avoid=[...S.pref.avoid];S.a.hoi=0;S.step=0;S.da=2;save();return 1}if(S.step<steps().length-1){S.step++;if(steps()[S.step]==='cho')tuAn()}else{const h=S.a.chot??={};for(const k of['cho','mon'])if(h[k]!==S.a.choi[k])delete h[k];nhaRa();khopQuan();S.a.swap={};S.a.done={};S.a.xong=0;S.a.lk=[...S.like];S.scr='res';S.cu=null;keep();quay()}return 1},
+ edit(){moiGu();nhaRa();S.mo={};S.scr='ask';S.step=S.the=S.da=0;return 1},mix(){S.cu=clone(S.a);moiGu();nhaRa();S.a.seed+=1+Math.floor(Math.random()*7);tuAn();khopQuan();S.a.swap={};S.a.done={};S.a.xong=0;S.a.lk=[...S.like];khopCho();keep();quay();return 1},swap(v){if(/^(m(sang|trua|toi)|g\d)$/.test(v))return neDi(v);S.a.swap[v]=(S.a.swap[v]||0)+1;keep()},
  bouong(){S.a.boUong=!S.a.boUong;keep()},
  ne(v){if(MOODS[v]){const truoc=clone(S.a);delete S.a.chot?.[v];DO.doiviec(v);S.vua={k:v,day:S.day,truoc,like:[...S.like],loi:'Rồi, đổi việc. Miễn đừng rủ tui.'};return}neDi(v)},
  thich(v){const o=giuYen(build()),c=S.a.chot,g=/^g\d/.test(v),n=g?o.g[v[1]-1]:o[v];S.vua=null;if(daChot(v,n)){boChot(v,n);if(v==='cho'||v==='mon')S.a.goc[v]=null}else{if(g)c.g=[...(c.g||[]),n];else c[v]=n;const m=maLuu(v,n);if(m&&!S.like.includes(m))S.like.push(m)}keep()},
@@ -801,7 +809,7 @@ addEventListener('pointerup',()=>tha());addEventListener('pointercancel',()=>tha
 addEventListener('keydown',e=>{if(document.getElementById('the')&&!e.target.matches('input,select')&&/^Arrow(Left|Right)$/.test(e.key)){e.preventDefault();render(DO.quet(e.key==='ArrowRight'?1:-1))}});
 app.addEventListener('change',e=>{const mm=e.target.dataset.m;if(mm){const id=e.target.id;DO[mm](e.target.value);render();document.getElementById(id)?.focus({preventScroll:true});return}
  const{bua,n}=e.target.dataset,id=e.target.id;
- if(bua||n){if(n){S.a.ngoai[n]=e.target.value;S.a.giu={...S.a.giu};for(const k of['msang','mtrua','mtoi'])if(!S.a.chot?.[k])delete S.a.giu[k]}else{delete S.a.giu?.['m'+bua];delete S.a.chot?.['m'+bua];S.a.bua={sang:'nau',trua:'nau',toi:'nau',...S.a.bua,[bua]:e.target.value};delete S.a.swap['m'+bua]}if(S.scr==='res')keep();render();document.getElementById(id)?.focus({preventScroll:true});return}
+ if(bua||n){if(n){S.a.ngoai[n]=e.target.value;S.a.giu={...S.a.giu};for(const k of['msang','mtrua','mtoi'])if(!S.a.chot?.[k])delete S.a.giu[k]}else{delete S.a.giu?.['m'+bua];delete S.a.chot?.['m'+bua];S.a.bua={sang:'nau',trua:'nau',toi:'nau',...S.a.bua,[bua]:e.target.value};delete S.a.swap['m'+bua];if(S.scr==='res')khopQuan()}if(S.scr==='res')keep();render();document.getElementById(id)?.focus({preventScroll:true});return}
  const c=e.target.dataset.c;if(c){S.a.choi[c]=e.target.value;c==='khu'?reset():(S.a.choi.mon=null,S.a.choi.pm=0);render();document.getElementById(c==='khu'?'ckhu':'kieu')?.focus()}});
 app.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.matches('input:not(.ck)'))document.getElementById('fwd')?.click()});
 const start=d=>{
