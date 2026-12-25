@@ -23,10 +23,13 @@ button,input,select{font:inherit;color:inherit}button{cursor:pointer;min-height:
 .box{background:var(--card);border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow)}
 nav{position:sticky;top:0;z-index:9;background:var(--bg);border-bottom:1px solid var(--line);display:flex;gap:6px 18px;align-items:center;flex-wrap:wrap;padding-block:8px}
 nav>b{font:800 21px "Playfair Display",Georgia,serif;color:var(--main);margin-right:auto}
+.logo{display:flex;align-items:center;gap:8px;font-size:25px!important}.logo .cuc{width:38px;height:36px}.logo .than{animation:none}
+.ten{font-size:clamp(54px,10.5vw,124px);line-height:1;letter-spacing:-.02em;color:var(--main);display:flex;flex-wrap:wrap;gap:0 .22em;padding-block:.06em .1em}.ten span{display:inline-block;animation:nay .6s cubic-bezier(.3,1.6,.5,1) both}.ten span:nth-child(2){color:var(--muted);transform:rotate(-5deg) translateY(.05em);animation-name:naychan;animation-delay:.12s}.ten span:nth-child(3){color:var(--sun);animation-delay:.28s}
+@keyframes nay{from{opacity:0;transform:translateY(40px) scale(.8)}}@keyframes naychan{from{opacity:0;transform:translateY(-50px) rotate(14deg)}}
 nav div{display:flex;gap:6px;overflow-x:auto}nav button{flex:none;padding:6px 16px;font-weight:600;border:1.5px solid transparent;border-radius:99px}
 nav button:hover{background:var(--soft)}nav button[aria-current=page]{background:var(--btn);color:#fff}
 .hero{position:relative;background:linear-gradient(var(--sky1),var(--sky2));overflow:hidden;padding-top:clamp(22px,4vw,44px)}
-.hero p{max-width:34em;margin-top:6px}.hero svg{display:block;width:100%;height:clamp(150px,21vw,250px);margin-top:4px}
+.hero p{max-width:34em;margin-top:8px;font-size:17px}.hero svg{display:block;width:100%;height:clamp(150px,21vw,250px);margin-top:4px}
 .home{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:22px;margin-top:-34px;position:relative}
 .leaf{text-align:center;overflow:hidden;display:flex;flex-direction:column}
 .leaf header{background:var(--soft);color:var(--main);padding:10px 16px;font-weight:700;display:flex;justify-content:space-between;border-bottom:2px dashed var(--line)}
@@ -423,7 +426,7 @@ function home(){
  for(let d=1;d<=days(m);d++){const x=D(m,d),k=key(x),l=lunar(x);cells+=`<button class="d ${cls(x)} ${OFF[k]?'le':free(x)?'we':''} ${S.plans[k]?'plan':''}" data-a="day" data-v="${k}" aria-pressed="${k===S.day}" aria-label="${WD[x.getDay()]} ${d}/${m}, âm lịch ${l[0]}/${l[1]}${OFF[k]?', '+OFF[k]:''}${S.plans[k]?', đã có kế hoạch':''}">${d}<small>${l[0]===1||d===1?l[0]+'/'+l[1]:l[0]}</small></button>`}
  const evs=Object.entries({...OFF,...EVT}).filter(([k])=>k.split('-')[0]==m).sort((p,q)=>p[0].split('-')[1]-q[0].split('-')[1]);
  const year=[...Array(12)].map((_,i)=>{const n=i+1;let c='<i></i>'.repeat(lead(n));for(let d=1;d<=days(n);d++){const x=D(n,d);c+=`<i class="${OFF[key(x)]?'h':cls(x)}">${d}</i>`}return`<button class="mini box" data-a="mon" data-v="${n}" aria-label="Xem tháng ${n}"><h3>Tháng ${n}</h3><span class="g">${c}</span></button>`}).join('');
- return `<div class="hero"><div class="w"><div><h1 tabindex="-1">Cuối tuần này làm gì?</h1><p>Cục Chán đang chán rũ. Chọn một ngày nghỉ rồi rủ nó đi đâu đó, hoặc lắc một cái ra luôn lịch cả ngày.</p><div class="row">${free(t)?'<button class="go" data-a="lac">Lắc một cái, ra cả ngày</button>':''}</div></div>${cuc(.08)}</div>${city}</div>
+ return `<div class="hero"><div class="w"><div><h1 class="ten" tabindex="-1" aria-label="Đừng chán nữa!"><span aria-hidden="true">Đừng</span> <span aria-hidden="true">chán</span> <span aria-hidden="true">nữa!</span></h1><p><b>Cuối tuần này làm gì?</b> Chọn một ngày nghỉ rồi rủ Cục Chán đi đâu đó, hoặc lắc một cái ra luôn lịch cả ngày.</p><div class="row">${free(t)?'<button class="go" data-a="lac">Lắc một cái, ra cả ngày</button>':''}</div></div>${cuc(.08)}</div>${city}</div>
  <div class="w"><div class="home"><section class="leaf box" aria-label="Ngày đang chọn"><header><span>Tháng ${t.getMonth()+1}</span><span>2027</span></header><div><div class="num ${cls(t)}">${t.getDate()}</div><div class="wd ${cls(t)}">${WD[t.getDay()]}</div><p>Âm lịch ${l0[0]}/${l0[1]}${OFF[k0]||EVT[k0]?'<br><b>'+(OFF[k0]||EVT[k0])+'</b>':''}</p>${btn}</div></section>
  <section class="cal box" aria-label="Lịch tháng"><div class="row sp"><button data-a="mon" data-v="${m-1}" data-k="p" ${m<2?'disabled':''} aria-label="Tháng trước">‹</button><h2>Tháng ${m}, 2027</h2><button data-a="mon" data-v="${m+1}" data-k="n" ${m>11?'disabled':''} aria-label="Tháng sau">›</button></div>
  <div class="g">${['T2','T3','T4','T5','T6','T7','CN'].map((x,i)=>`<b class="${i==6?'off':i==5?'sat':''}">${x}</b>`).join('')}${cells}</div>
@@ -550,7 +553,7 @@ function result(){
 }
 function render(top){
  const f=document.activeElement,k=f?.dataset?.a&&[f.dataset.a,f.dataset.v,f.dataset.k],tab=S.scr==='ask'||S.scr==='res'?'home':S.scr;
- nav.innerHTML=`<b>Đừng chán nữa</b><div>${TAB.map(([v,n])=>`<button data-a="tab" data-v="${v}" ${tab===v?'aria-current="page"':''}>${n}</button>`).join('')}</div>`;
+ nav.innerHTML=`<b class="logo">${cuc(.95).replace('class="cuc','aria-hidden="true" class="cuc')}Đừng chán nữa</b><div>${TAB.map(([v,n])=>`<button data-a="tab" data-v="${v}" ${tab===v?'aria-current="page"':''}>${n}</button>`).join('')}</div>`;
  app.innerHTML=S.scr==='home'?home():S.scr==='ask'?ask():S.scr==='res'?result():S.scr==='gu'?guTrang():browse(S.scr);
  app.classList.toggle('moi',!!top);if(top)app.querySelectorAll('.tl>li,.pl>*,.opts>*,.lng>*').forEach(e=>e.style.setProperty('--i',[...e.parentNode.children].indexOf(e)));S.nhay=0;
  if(top){scrollTo(0,0);app.querySelector('h1,h2')?.focus({preventScroll:true})}
