@@ -27,6 +27,7 @@ nav>b{font:800 21px "Playfair Display",Georgia,serif;color:var(--main);margin-ri
 .ten{font-size:clamp(54px,10.5vw,124px);line-height:1;letter-spacing:-.02em;color:var(--main);display:flex;flex-wrap:wrap;gap:0 .22em;padding-block:.06em .1em}.ten span{display:inline-block;animation:nay .6s cubic-bezier(.3,1.6,.5,1) both}.ten span:nth-child(2){color:var(--muted);transform:rotate(-5deg) translateY(.05em);animation-name:naychan;animation-delay:.12s}.ten span:nth-child(3){color:var(--sun);animation-delay:.28s}
 @keyframes nay{from{opacity:0;transform:translateY(40px) scale(.8)}}@keyframes naychan{from{opacity:0;transform:translateY(-50px) rotate(14deg)}}
 nav div{display:flex;gap:6px;overflow-x:auto}nav button{flex:none;padding:6px 16px;font-weight:600;border:1.5px solid transparent;border-radius:99px}
+#xoa{border-color:var(--line);background:var(--card);min-width:132px}#xoa.hoi{background:var(--gold);border-color:currentColor}@media(max-width:720px){nav div{order:1;width:100%}#xoa{min-width:106px;padding-inline:8px;font-size:14px}nav{column-gap:8px}.logo{font-size:21px!important;gap:6px}.logo .cuc{width:32px;height:31px}}
 nav button:hover{background:var(--soft)}nav button[aria-current=page]{background:var(--btn);color:#fff}
 .hero{position:relative;background:linear-gradient(var(--sky1),var(--sky2));overflow:hidden;padding-top:clamp(22px,4vw,44px)}
 .hero p{max-width:34em;margin-top:8px;font-size:17px}.hero svg{display:block;width:100%;height:clamp(150px,21vw,250px);margin-top:4px}
@@ -92,7 +93,7 @@ input,select{width:100%;min-height:48px;padding:8px 12px;border:1.5px solid var(
 .moi .tl>li,.moi .pl>*,.moi .opts>*,.moi .lng>*{animation:len .38s ease-out both;animation-delay:calc(min(var(--i,0),12)*38ms)}@keyframes len{from{opacity:0;transform:translateY(16px)}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 @media(max-width:560px){.noi{gap:12px}.noi .cuc{width:74px}.deck{height:228px}.the .gl{width:92px;height:92px}.the .gl svg{width:52px;height:52px}.the b{font-size:23px}.bong{padding:12px 14px}.hero .cuc{width:92px}.may .o div{height:96px}.may li{height:90px}}
-@media(max-width:780px){.home,.res{grid-template-columns:minmax(0,1fr)}.leaf .num{font-size:104px}.year{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.mini{padding:8px 5px}nav>b{width:100%}nav div{width:100%}nav button{padding:6px 13px}}
+@media(max-width:780px){.home,.res{grid-template-columns:minmax(0,1fr)}.leaf .num{font-size:104px}.year{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.mini{padding:8px 5px}nav div{width:100%}nav button{padding:6px 13px}}
 @media(max-width:480px){.tl>li{grid-template-columns:minmax(0,1fr) auto}.tl time{grid-column:1/-1}.res>section{padding:16px 14px}}
 </style></head><body><nav class="w" id="nav"></nav><main id="app"></main>
 <script src="data.js"></script>
@@ -437,7 +438,7 @@ function home(){
  <div class="g">${['T2','T3','T4','T5','T6','T7','CN'].map((x,i)=>`<b class="${i==6?'off':i==5?'sat':''}">${x}</b>`).join('')}${cells}</div>
  ${evs.length?`<ul class="ev">${evs.map(([k,n])=>`<li><b class="${OFF[k]?'off':''}">${k.split('-').reverse().join('/')}</b>${n}${OFF[k]?', được nghỉ':''}</li>`).join('')}</ul>`:''}</section></div>
  <div class="sec"><h2>Cả năm 2027</h2><p class="small">Ô vàng là ngày nghỉ lễ, Tết. Bấm vào một tháng để xem kỹ.</p><div class="year">${year}</div>
- <p class="small" style="margin-top:20px">Lịch Tết và Quốc khánh theo thông báo của Bộ Nội vụ cho cán bộ, công chức; doanh nghiệp có thể xếp khác. Kế hoạch và số đo chỉ lưu trên trình duyệt này.</p><button class="ic" data-a="wipe">${S.wipe?'Bấm lần nữa để xóa hết':'Xóa dữ liệu đã lưu'}</button></div></div>`;
+ <p class="small" style="margin-top:20px">Lịch Tết và Quốc khánh theo thông báo của Bộ Nội vụ cho cán bộ, công chức; doanh nghiệp có thể xếp khác. Kế hoạch và số đo chỉ lưu trên trình duyệt này.</p></div></div>`;
 }
 /* Danh sách món, đồ uống, chỗ chơi */
 const HEAD={an:['Ăn gì bây giờ?','món, xếp theo kiểu. Quán chỉ là gợi ý đi kèm.'],uong:['Uống gì cho đã?','món nước, món nào cũng có tên hãng.'],choi:['Đi đâu chơi ở Sài Gòn?','chỗ, xếp theo mục đích.']};
@@ -557,9 +558,12 @@ function result(){
  ${p.out?`<div class="tot t3"><b>Chi phí dự kiến:</b> ${p.cost[0]===p.cost[1]?kc(p.cost[0]):kc(p.cost[0])+'–'+kc(p.cost[1])} nghìn một người<p class="small">Gồm chỗ chơi và các bữa ăn ngoài, chưa tính xe, phí giao, đồ uống và mua sắm.${p.cost[2]?' Có khoản chưa rõ giá.':''}</p></div>`:''}
  <p class="small" style="margin-top:12px">Calo là ước tính, thay đổi theo quán và khẩu phần. Nếu bạn dị ứng, hãy hỏi kỹ thành phần trước khi ăn.</p></section></div></div>`;
 }
+// S.wipe: 0 thường, 1 chờ bấm lần nữa, 2 vừa xóa xong
+const nutXoa=()=>{const b=document.getElementById('xoa');b.textContent=['Xóa dữ liệu','Xóa hết nhé?','Đã xóa'][S.wipe||0];b.classList.toggle('hoi',S.wipe===1)};
+let henXoa;const datXoa=n=>{S.wipe=n;clearTimeout(henXoa);if(n)henXoa=setTimeout(()=>{S.wipe=0;nutXoa()},n===1?5000:1800)};
 function render(top){
  const f=document.activeElement,k=f?.dataset?.a&&[f.dataset.a,f.dataset.v,f.dataset.k],tab=S.scr==='ask'||S.scr==='res'?'home':S.scr;
- nav.innerHTML=`<b class="logo">${cuc(.95).replace('class="cuc','aria-hidden="true" class="cuc')}Đừng chán nữa</b><div>${TAB.map(([v,n])=>`<button data-a="tab" data-v="${v}" ${tab===v?'aria-current="page"':''}>${n}</button>`).join('')}</div>`;
+ nav.innerHTML=`<b class="logo">${cuc(.95).replace('class="cuc','aria-hidden="true" class="cuc')}Đừng chán nữa</b><div>${TAB.map(([v,n])=>`<button data-a="tab" data-v="${v}" ${tab===v?'aria-current="page"':''}>${n}</button>`).join('')}</div><button id="xoa" data-a="wipe" aria-live="polite"></button>`;nutXoa();
  app.innerHTML=S.scr==='home'?home():S.scr==='ask'?ask():S.scr==='res'?result():S.scr==='gu'?guTrang():browse(S.scr);
  app.classList.toggle('moi',!!top);if(top)app.querySelectorAll('.tl>li,.pl>*,.opts>*,.lng>*').forEach(e=>e.style.setProperty('--i',[...e.parentNode.children].indexOf(e)));S.nhay=0;
  if(top){scrollTo(0,0);app.querySelector('h1,h2')?.focus({preventScroll:true})}
@@ -583,7 +587,7 @@ const DO={
  day(v){S.day=v},mon(v){S.mon=+v;if(cur().getMonth()+1!==S.mon){let t=D(S.mon,1);while(!wknd(t))t=add(t,1);S.day=key(t)}},
  next(){let t=cur();while(!free(t))t=add(t,1);if(t.getFullYear()>2027){t=cur();while(!free(t))t=add(t,-1)}S.day=key(t);S.mon=t.getMonth()+1},
  start(){S.cu=null;S.the=S.da=0;const p=S.plans[S.day];if(p){S.a=old(clone(p));S.scr='res'}else{S.a=fresh();S.step=0;S.scr='ask'}return 1},
- wipe(){if(S.wipe){S.plans={};S.like=[];S.pref=null;S.ban={};S.body={...body0};S.wipe=0;save()}else S.wipe=1},
+ wipe(){if(S.wipe!==1){datXoa(1);nutXoa();return 2}S.plans={};S.like=[];S.pref=null;S.ban={};S.body={...body0};S.a=fresh();S.cu=S.boc=null;S.the=S.step=0;S.flt={an:{...flt0},uong:{...flt0},choi:{...flt0}};S.scr='home';datXoa(2);save();return 1},
  ra(v){S.a.ra=v;S.a.sau=null;return DO.fwd()},
  sau(v){const a=S.a;a.sau=v;const e=a.hoc.e+a.hoc.tr;a.choi.slot=e>=960?'toi':e>=660?'chieu':'sang';reset();if(v==='nha'&&!a.moods.length)addMood('nghi');return DO.fwd()},
  ngu(v){const a=S.a;a.nhom.length=Math.min(a.nhom.length,v-1);while(a.nhom.length<v-1)a.nhom.push(guMoi());a.dem=1;reset();return DO.fwd()},
@@ -606,7 +610,7 @@ const DO={
  copy(){const p=build(),t=cur(),x=[`${WD[t.getDay()]} ${t.getDate()}/${t.getMonth()+1}/2027`,...p.ev.map(e=>{const m=e.meal&&p.meals.find(q=>q.k===e.meal);return`${hm(e.s)}–${hm(e.e)} ${e.n}${m?': '+m.n:''}${e.place?.adr?' ('+e.place.adr+')':''}${e.ven?' ở '+e.ven.n+(e.ven.adr?', '+e.ven.adr:''):''}`}),...p.meals.filter(m=>m.k==='trai'||m.k==='uong').map(m=>`${m.k==='trai'?'Trái cây':'Đồ uống khoảng '+hm(m.at)}: ${m.n}${m.b?' ('+m.b+')':''}`)].join('\n'),b=document.getElementById('copy');
   Promise.resolve().then(()=>navigator.clipboard.writeText(x)).then(()=>b.textContent='Đã chép',()=>b.textContent='Không chép được');return 2}
 };
-document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;if(b.dataset.a!=='wipe')S.wipe=0;const r=DO[b.dataset.a](b.dataset.v);if(r!==2)render(r)});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;if(b.dataset.a!=='wipe'&&S.wipe){datXoa(0);nutXoa()}const r=DO[b.dataset.a](b.dataset.v);if(r!==2)render(r)});
 app.addEventListener('input',e=>{const t=e.target,ok=document.getElementById('fwd'),ds=t.dataset;
  if(ds.ten){S.a.nhom[ds.ten].ten=t.value.replace(/\|/g,'')}
  else if(t.id==='own'){const x=det();x.txt=t.value;ok.disabled=!(x.txt.trim()||x.i>=0);app.querySelectorAll('[data-a=pick]').forEach(b=>b.setAttribute('aria-pressed',!x.txt.trim()&&+b.dataset.v===x.i))}
