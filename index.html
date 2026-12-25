@@ -168,11 +168,6 @@ const MOODS={
   ['Chăm cây cối',[['Tỉa lá, nhổ cỏ',1],['Thay chậu, bón phân',2],['Tưới và dọn đất rơi',.7]]],
   ['Dọn điện thoại, máy tính',[['Xóa ảnh trùng, ứng dụng không dùng',2],['Sao lưu ảnh và giấy tờ',1],['Hủy những gói đăng ký đã quên',.6]]]]}
 };
-const FILL={
- sang:['Dọn phòng, tưới cây, mở nhạc thật to','Đi bộ quanh khu nhà','Cà phê sáng, không lướt mạng','Dọn góc bàn, rồi thời gian tự do','Đi chợ mua đồ tươi'],
- chieu:['Chợp mắt 20 phút, rồi nghỉ ngơi tự do','Trà chiều và một album cũ','Gọi điện cho một người lâu chưa gặp','Giặt đồ, gấp đồ, nghe podcast','Thời gian trống, không cần lý do','Ra ban công hoặc công viên hít thở','Viết vài dòng về tuần vừa rồi'],
- toi:['Xem một tập phim','Đi dạo sau bữa tối','Đọc vài chương sách','Chơi board game hoặc nghe nhạc','Viết ba điều vui trong ngày']
-};
 // món: [tên, kcal ước tính một suất, nhãn]. c=chay h=hải sản b=bò l=heo s=sữa t=trứng d=đậu phộng
 const FOOD={
  sang:[['Phở bò',450,'b'],['Bún riêu cua',480,'hl'],['Bánh mì ốp la',420,'t'],['Xôi gà xé',500,''],['Cháo gà',330,''],['Yến mạch, chuối, sữa chua',360,'cs'],['Bánh cuốn chả',400,'l'],['Bún chay nấm',380,'c'],['Khoai lang, đậu hũ, trái cây',340,'c'],['Xôi đậu xanh',430,'c']],
@@ -208,10 +203,10 @@ const GU={cafe:'Cà phê, trà sữa',mua:'Mua sắm, thời trang',anh:'Chụp 
 const GNHOM={'Mua sắm':'mua','Cà phê':'cafe','Cà phê thú cưng':'cafe thu','Chụp hình':'anh','Tham quan':'vh','Vận động, giải trí':'tt','Thiên nhiên':'thien','Nhạc, sân khấu':'phim','Sách, thư viện':'sach'};
 const GTU=[[/chụp|ăn ảnh|hoàng hôn|ngắm/i,'anh'],[/sân vườn|cây|công viên|bờ sông|bãi cỏ|hồ bán|trên sông/i,'thien'],[/sách/i,'sach'],[/phim|nhạc|rối/i,'phim'],[/board game|giải đố/i,'game'],[/gốm|nến|paint|hoa sỉ|thủ công|làm bánh|bánh kem|bắn len|tiểu cảnh|nhẫn|ruy băng|nước hoa|phòng tranh|nghệ thuật/i,'nt'],[/làm bánh/i,'bep'],[/xông hơi/i,'dep'],[/mèo|sở thú/i,'thu'],[/điện tử/i,'cong'],[/metro|rối|chợ lớn/i,'vh'],[/đầm sen|suối tiên|jump|trò chơi|giải đố|tuyết|đối kháng/i,'vui']];
 const GVIEC={'Ngoại ngữ':'sach','Đọc sách':'sach','Kỹ năng công việc':'cong','Lập trình, công nghệ':'cong','Nhạc cụ, vẽ, viết':'nt phim','Xem phim ở nhà':'phim','Chăm sóc cơ thể':'dep','Nghe nhạc, đọc truyện':'phim sach','Thiền và giãn cơ':'dep','Chơi game':'game','Chạy hoặc đi bộ':'tt thien','Tập gym':'tt','Bơi lội':'tt','Đạp xe':'tt thien','Yoga ở nhà':'tt dep','Cầu lông, bóng đá':'tt','Nấu sẵn đồ ăn cho tuần':'bep','Chăm cây cối':'thien','Dọn điện thoại, máy tính':'cong'};
-const TRONG={ // việc lấp chỗ trống: [việc, sở thích]
- sang:[['Dọn góc bàn, rồi thời gian tự do',''],['Đi bộ quanh khu nhà','thien'],['Cà phê sáng, không lướt mạng','cafe'],['Đi chợ, chọn một món mới để nấu','bep'],['Tưới cây, mở nhạc','thien'],['Giãn cơ 15 phút rồi nghỉ','dep tt'],['Đọc sách bên cửa sổ','sach'],['Nghe một album trọn vẹn','phim'],['Chạy bộ nhẹ một vòng','tt'],['Chơi một ván game ngắn','game'],['Chơi với thú cưng hoặc xem video thú cưng','thu'],['Đi dạo, chụp ba tấm hình','anh']],
- chieu:[['Chợp mắt 20 phút, rồi nghỉ ngơi tự do',''],['Thời gian trống, không cần lý do',''],['Gọi điện cho một người lâu chưa gặp',''],['Giặt đồ, gấp đồ, nghe podcast',''],['Pha trà hoặc cà phê, ngồi chơi','cafe'],['Vẽ, gấp giấy hoặc lắp mô hình','nt'],['Chơi game','game'],['Đọc truyện hoặc viết vài dòng','sach'],['Ra công viên gần nhà','thien'],['Tập vài bài với tạ hoặc dây','tt'],['Sắp lại ảnh trong điện thoại','anh'],['Nghịch thử một ứng dụng hay công cụ mới','cong'],['Thử công thức mới cho bữa tối','bep'],['Ngâm chân, giãn vai','dep'],['Xem một bộ phim tài liệu ngắn','phim vh']],
- toi:[['Đi dạo sau bữa tối','thien'],['Viết ba điều vui trong ngày','sach'],['Xem một tập phim','phim'],['Đọc vài chương sách','sach'],['Chơi board game hoặc game','game'],['Nghe nhạc, không làm gì thêm',''],['Tắm nước ấm, giãn cơ','dep'],['Chọn lại ảnh đẹp trong tuần','anh'],['Xem video về lịch sử hoặc du lịch','vh'],['Xem một trận đấu hoặc tập nhẹ','tt'],['Ủ đồ ăn sáng cho ngày mai','bep'],['Dọn nhẹ, chuẩn bị đồ cho ngày mai','']]
+const TRONG={ // gợi ý lúc rảnh: [việc, sở thích]
+ sang:[['đọc sách','sach'],['đi bộ quanh khu nhà','thien tt'],['nghe trọn một album','phim'],['chơi game','game'],['tưới cây','thien'],['giãn cơ','dep tt'],['dọn góc bàn',''],['vẽ hoặc lắp mô hình','nt'],['ngủ thêm một chút','']],
+ chieu:[['chợp mắt',''],['nghe podcast, gấp đồ',''],['chơi game','game'],['đọc truyện','sach'],['vẽ hoặc lắp mô hình','nt'],['xem phim tài liệu','phim vh'],['nghịch thử một công cụ mới','cong'],['nằm không, vậy thôi',''],['ngâm chân','dep']],
+ toi:[['xem phim','phim'],['đọc sách','sach'],['chơi game','game'],['nghe nhạc',''],['đi dạo','thien'],['tắm nước ấm, giãn cơ','dep'],['lựa lại hình vừa chụp','anh'],['xem video du lịch, lịch sử','vh'],['soạn đồ cho ngày mai','']]
 };
 const guMoi=()=>({ten:'',ai:[],thich:[],ghet:[],kieu:[],cay:1,khong:'',veg:0,avoid:[]});
 const tags=x=>x.g??=[...new Set([...(GNHOM[x.c]||'').split(' '),...GTU.filter(([k])=>k.test(x.n+' '+x.d)).map(t=>t[1])])].filter(Boolean);
@@ -275,11 +270,25 @@ function energy(){
 }
 
 /* ===== GỢI Ý CHỖ CHƠI, MÓN ĂN NGOÀI ===== */
+const GAN={'Quận 1':'Quận 3,Quận 4,Quận 5,Bình Thạnh,Phú Nhuận','Quận 3':'Quận 1,Quận 10,Phú Nhuận,Tân Bình,Quận 5','Quận 4':'Quận 1,Quận 7,Quận 5,Quận 8','Quận 5':'Quận 1,Quận 3,Quận 10,Quận 11,Quận 8,Quận 4','Quận 7':'Quận 4,Quận 8','Quận 8':'Quận 5,Quận 7,Quận 4','Quận 10':'Quận 3,Quận 5,Quận 11,Tân Bình','Quận 11':'Quận 10,Quận 5,Tân Phú,Tân Bình','Bình Thạnh':'Quận 1,Phú Nhuận,Gò Vấp,Thủ Đức','Phú Nhuận':'Quận 1,Quận 3,Bình Thạnh,Gò Vấp,Tân Bình','Tân Bình':'Quận 3,Quận 10,Quận 11,Phú Nhuận,Tân Phú,Gò Vấp','Gò Vấp':'Bình Thạnh,Phú Nhuận,Tân Bình','Tân Phú':'Tân Bình,Quận 11','Thủ Đức':'Bình Thạnh'};
+// 3 cùng khu, 2 khu kế bên hoặc có nhiều chi nhánh, 0 chưa rõ, -2 xa
+const gan=(a,b)=>!a||!b?0:a===b?3:a==='Nhiều nơi'||b==='Nhiều nơi'||(GAN[a]||'').split(',').includes(b)?2:-2;
+// chỗ chưa có giờ mở cửa thì dùng giờ thường gặp của loại đó để lọc, không hiện ra như giờ thật
+const gio=x=>x.h||(/dạo tối|buổi tối|ngắm đêm|lên đèn|từ chiều|hoàng hôn/i.test(x.d)?'16:30–23:00':/chùa|nhà thờ|bưu điện|miếu|hội quán|lăng/i.test(x.n)?'07:00–18:00':/bảo tàng|dinh độc lập|thảo cầm viên|địa đạo/i.test(x.n)||x.c==='Tham quan'&&!/sky|landmark|bitexco/i.test(x.n)?'08:00–17:00':x.c==='Thiên nhiên'?'06:00–18:30':x.c==='Sách, thư viện'?'08:00–20:00':x.c==='Mua sắm'&&!/đêm/i.test(x.n)?'09:30–21:30':/^Cà phê/.test(x.c)?'07:30–22:00':x.c==='Trải nghiệm'||x.c==='Vận động, giải trí'?'09:00–21:30':'');
+const TREEM=/cho bé|trẻ em nhập vai/i,CANNHOM=/theo nhóm|giải đố|board game|bowling|đối kháng|karaoke/i;
+// ở một chỗ lâu nhất bao nhiêu phút thì vẫn còn vui
+const toiDa=x=>Math.max(lau(x),/chùa|nhà thờ|bưu điện|tàu hai tầng|waterbus|cầu |phố|hẻm|chung cư|gallery|miếu|hội quán|đường sách|hồ con rùa/i.test(x.n)?60:x.c==='Chụp hình'||x.c==='Tham quan'||x.c==='Sách, thư viện'?90:/^Cà phê/.test(x.c)?120:240);
+const TRXA={'Củ Chi':75,'Cần Giờ':90},duong=(c,p)=>Math.max(c.tr,TRXA[p?.khu[0]]||0);
+// ăn trưa ở quán rồi đi chơi luôn, khỏi về nhà giữa chừng
+const anTruoc=a=>a.choi.slot==='toi'||a.choi.slot==='chieu'&&a.choi.an&&a.bua?.trua==='quan';
 const rnd=(a,s)=>{let h=a.seed;for(const c of s)h=(h*31+c.charCodeAt(0))%9973;return h};
 const eatAt={sang:705,chieu:1065,toi:1080};
-const playAt=c=>{const n=c.hrs*60,e=c.slot==='sang'?(c.an?705:690):1065,s=c.slot==='toi'?1185:Math.max(e-n,S.a.wake+75+c.tr);return[s,s+n]}; // khung giờ dự kiến có mặt ở chỗ chơi
+// khung giờ dự kiến có mặt ở chỗ chơi, tính cả giờ học hoặc OT
+const playAt=c=>{const a=S.a,h=a.hoc,n=c.hrs*60,tr=anTruoc(a)&&c.an;let e=c.slot==='sang'?(c.an?695:690):1055,s=c.slot==='toi'?1165:c.slot==='chieu'&&anTruoc(a)?790:Math.max(e-n,a.wake+75+c.tr);
+ if(isHoc(a)&&s<h.e+c.tr&&(isOT(a)||s+n>h.s-h.tr-h.som))s=h.e+c.tr+(tr?70:0);
+ if(c.slot==='toi'){if(isHoc(a)&&h.tr&&h.e>=930&&h.e<=1080)s=h.e+c.tr+(c.an?70:0);s=Math.min(s,a.sleep-30-c.tr-n)}return[s,s+n]};
 function spots(a){
- const c=a.choi,ok=(x,khu,tui)=>(!c.muc.length||c.muc.includes(x.c))&&(!khu||x.khu[0]===khu||x.khu[0]==='Nhiều nơi')&&(!tui||(x.lo??0)<=tui)&&openAt(x.h,...playAt(c))&&!(/đến thứ Bảy/.test(x.d)&&[0,1].includes(cur().getDay()))&&(!a.gu||lau(x)<=c.hrs*60);
+ const c=a.choi,co=nhom(a).some(g=>g.ai?.includes('con')),chon=c.cho&&find('choi',c.cho),ok=(x,khu,tui)=>(!c.muc.length||c.muc.includes(x.c))&&(!khu||x.khu[0]===khu||x.khu[0]==='Nhiều nơi')&&(!tui||(x.lo??0)<=tui)&&(x===chon||openAt(gio(x),playAt(c)[0]-10,playAt(c)[1]+20))&&(co||!TREEM.test(x.d))&&(a.nhom?.length||!a.gu||!CANNHOM.test(x.n+x.d))&&!(/đến thứ Bảy/.test(x.d)&&[0,1].includes(cur().getDay()))&&(!a.gu||lau(x)<=c.hrs*60);
  let r=L.choi.filter(x=>ok(x,c.khu,c.tui)),wide='';
  if(!r.length){r=L.choi.filter(x=>ok(x,'',c.tui));wide='Khu này chưa có chỗ hợp, nên app gợi ý thêm khu khác.'}
  if(!r.length){r=L.choi.filter(x=>ok(x,'',0));wide='Chưa có chỗ vừa túi tiền, đây là các chỗ gần đúng nhất.'}
@@ -289,35 +298,39 @@ function spots(a){
 }
 // đi nhóm: ghé thêm chỗ cho người chưa được chỗ đầu tiên chiều ý
 function tour(a,p){
- const l=nhom(a),R=[p],max=Math.min(3,l.length,Math.floor(a.choi.hrs));if(max<2)return R;
+ const l=nhom(a),R=[p],max=Math.min(3,l.length,Math.floor(a.choi.hrs));if(max<2)return them(R);
  const vua=x=>[...R,x].reduce((s,y)=>s+lau(y)+15,-15)<=a.choi.hrs*60;
- const all=spots(a).r;
+ const all=spots(a).r.filter(x=>gan(x.khu[0],p.khu[0])>=0);
  while(R.length<max){
   const thieu=l.filter(g=>g.thich.length&&!R.some(x=>hopGu(g,tags(x))>0));if(!thieu.length)break;
   const v=x=>thieu.reduce((s,g)=>s+Math.max(0,hopGu(g,tags(x))),0)*2+Math.min(0,...l.map(g=>hopGu(g,tags(x))))*2+(x.khu[0]===p.khu[0]?2:0);
   const r=all.filter(x=>!R.includes(x)&&vua(x)&&thieu.some(g=>hopGu(g,tags(x))>0)&&v(x)>0).sort((x,y)=>v(y)-v(x));if(!r.length)break;
   R.push(r[(a.swap['g'+R.length]||0)%r.length])}
- return R}
+ return them(R);
+ // chỗ đi nhanh hết thì ghé thêm một chỗ gần đó
+ function them(R){while(a.gu&&a.choi.an!==undefined&&R.length<3&&R.reduce((s,x)=>s+toiDa(x)+15,-15)<a.choi.hrs*60-20){
+  const r=spots(a).r.filter(x=>!R.includes(x)&&gan(x.khu[0],p.khu[0])>=2&&x.khu[0]!=='Nhiều nơi'&&!(/^Cà phê/.test(x.c)&&R.some(y=>/^Cà phê/.test(y.c)))&&[...R,x].reduce((s,y)=>s+lau(y)+15,-15)<=a.choi.hrs*60).map((x,i)=>[x,i-(x.khu[0]===p.khu[0]?12:0)]).sort((x,y)=>x[1]-y[1]).slice(0,8);
+  if(!r.length)break;R.push(r[(a.swap['g'+R.length]||0)%r.length][0])}return R}}
 function dishes(a){
  const K=kieng(a);
- const c=a.choi,cho=c.cho&&find('choi',c.cho),khu=cho?cho.khu[0]:c.khu;
- let r=L.an.filter(x=>(c.kieu?x.c===c.kieu:!PHU.includes(x.c))&&(!K.veg||x.tag.includes('c'))&&!K.avoid.some(t=>x.tag.includes(t))&&(!c.tui||(x.lo??0)<=c.tui)&&x.q.length);
+ const c=a.choi,cho=(c.cho&&find('choi',c.cho))||(isChoi(a)&&spots(a).r[0]),khu=cho?cho.khu[0]:c.khu,dong=nhom(a).length>1;
+ let r=L.an.filter(x=>(c.kieu?x.c===c.kieu:!PHU.includes(x.c))&&(!K.veg||x.tag.includes('c'))&&!K.avoid.some(t=>x.tag.includes(t))&&(!c.tui||(x.lo??0)<=c.tui)&&x.q.length&&(c.kieu||kcal(x.k)>=320));
  if(!r.length)r=L.an.filter(x=>(!K.veg||x.tag.includes('c'))&&!K.avoid.some(t=>x.tag.includes(t))&&!PHU.includes(x.c)&&x.q.length);
- if(a.gu){const l=nhom(a),v=new Map(r.map(x=>[x,gop(l.map(g=>hopMon(g,x)))*2+S.like.includes('an:'+x.n)*3+(anh(x.n)?1.5:0)+x.khu.includes(khu)*1.5+rnd(a,x.n)%100/33]));return r.sort((x,y)=>v.get(y)-v.get(x))}
+ if(a.gu){const l=nhom(a),v=new Map(r.map(x=>[x,gop(l.map(g=>hopMon(g,x)))*2+S.like.includes('an:'+x.n)*3+(anh(x.n)?1.5:0)+Math.max(-2,...x.khu.map(k=>gan(k,khu)))*1.6-(!dong&&NHOM.includes(x.c)&&!a.gu.kieu.includes(x.c)?4:0)+rnd(a,x.n)%100/33]));return r.sort((x,y)=>v.get(y)-v.get(x))}
  return r.sort((x,y)=>S.like.includes('an:'+y.n)-S.like.includes('an:'+x.n)||y.khu.includes(khu)-x.khu.includes(khu)||rnd(a,x.n)-rnd(a,y.n));
 }
 // chọn quán cho món: ưu tiên cùng khu với chỗ chơi và đang mở
-const venue=(m,khu,t)=>m.q.map(q=>Q[q]).sort((x,y)=>openAt(y.h,t)-openAt(x.h,t)||(y.khu===khu)-(x.khu===khu))[0];
+const venue=(m,khu,t)=>m.q.map(q=>Q[q]).sort((x,y)=>openAt(y.h,t)-openAt(x.h,t)||gan(y.khu,khu)-gan(x.khu,khu))[0];
 
 // món cho bữa đi ăn quán hoặc đặt mang về
 const SANG=['Món nước','Cơm, xôi','Bánh mì, bánh mặn','Cuốn, bún trộn','Món Hoa','Chay'],NHOM=['Lẩu, nướng','Ốc, hải sản'];
 function eatOut(a,k,mode,max,used){
  const o=a.ngoai,at={sang:480,trua:735,toi:1125}[k],base=L.an.filter(x=>!PHU.includes(x.c)&&(!a.veg||x.tag.includes('c'))&&!a.avoid.some(t=>x.tag.includes(t))&&kcal(x.k)>=(k==='sang'?250:320)&&!(mode==='ve'&&(NHOM.includes(x.c)||/buffet|nướng/i.test(x.n+x.d)&&x.lo>=100)));
- const day=x=>k!=='sang'||SANG.includes(x.c),shop=x=>x.q.some(q=>openAt(Q[q].h,at)&&(!o.khu||Q[q].khu===o.khu||Q[q].khu==='Nhiều nơi')),money=x=>!o.tui||(x.lo??x.hi)<=o.tui,style=x=>!o.kieu||x.c===o.kieu;
+ const day=x=>k!=='sang'||SANG.includes(x.c)&&!/lẩu|buffet|nướng|cà ri|quay|xá xíu/i.test(x.n),shop=x=>x.q.some(q=>openAt(Q[q].h,at)&&(!o.khu||Q[q].khu===o.khu||Q[q].khu==='Nhiều nơi')),money=x=>!o.tui||(x.lo??x.hi)<=o.tui,style=x=>!o.kieu||x.c===o.kieu;
  const need=x=>mode==='quan'||o.khu?shop(x):true,light=x=>!max||kcal(x.k)<=max;
  // nới dần khi không còn món khớp
- const tries=[[style,money,need,day,light],[style,money,need,light],[style,money,day],[money,day,need],[money,day],[day],[]];
- for(const t of tries){const r=base.filter(x=>t.every(f=>f(x))&&!used.has(x.n));if(r.length){const v=x=>hopMon(a.gu,x)*2+S.like.includes('an:'+x.n)*3+(anh(x.n)?1.5:0)+rnd(a,k+x.n)%100/33;return r.sort((x,y)=>v(y)-v(x))}}
+ const tries=[[style,money,need,day,light],[style,money,need,light],[style,money,day],[money,day,need],[money,day],[day],...(k==='sang'?[]:[[]])];
+ for(const t of tries){const r=base.filter(x=>t.every(f=>f(x))&&!used.has(x.n));if(r.length){const v=x=>hopMon(a.gu,x)*2+S.like.includes('an:'+x.n)*3+(anh(x.n)?1.5:0)-(!nhom(a)[1]&&NHOM.includes(x.c)&&!a.gu?.kieu.includes(x.c)?4:0)-([...used].some(n=>find('an',n)?.c===x.c)?2:0)+rnd(a,k+x.n)%100/33;return r.sort((x,y)=>v(y)-v(x))}}
  return[];
 }
 
@@ -336,28 +349,33 @@ function build(){
  if(isHoc(a)&&a.hoc.e+a.hoc.tr>bed-30){bed=a.hoc.e+a.hoc.tr+30;notes.push(`Bạn về tới nhà lúc ${hm(bed-30)}, nên giờ ngủ được lùi tới ${hm(bed)}.`)}
  const Z=bed-30;
  let W=a.wake,free1;
- if(isHoc(a)){const leave=a.hoc.s-a.hoc.tr-a.hoc.som;if(W>leave-60){W=Math.max(240,Math.floor((leave-60)/15)*15);notes.push(`Bạn cần rời nhà lúc ${hm(leave)}, nên giờ dậy được đổi thành ${hm(W)}.`)}}
+ if(isHoc(a)){const leave=a.hoc.s-a.hoc.tr-a.hoc.som,can=a.bua?.sang==='nau'?75:60;if(W>leave-can){W=Math.max(240,Math.floor((leave-can)/15)*15);notes.push(`Bạn cần rời nhà lúc ${hm(leave)}, nên giờ dậy được đổi thành ${hm(W)}.`)}}
  free1=[[W+30,Z]];
  const take=(s,e,o)=>{if(e<=s)return;ev.push({s,e,...o});free1=free1.flatMap(([x,y])=>e<=x||s>=y?[[x,y]]:[[x,s],[e,y]].filter(v=>v[1]>v[0]))};
  // tìm chỗ trống gần giờ mong muốn nhất
  const near=(want,n,lo=0,hi=9999)=>{let b=null;for(const[x,y]of free1){const l=Math.max(x,lo),h=Math.min(y,hi)-n;if(h<l)continue;const s=Math.min(h,Math.max(l,want));if(!b||Math.abs(s-want)<Math.abs(b-want))b=s}return b??null};
+ // tan học hoặc xong OT thì đi thẳng tới chỗ chơi, hoặc ghé quán ăn rồi mới về
+ const h0=a.hoc,tan=isHoc(a)&&h0.tr>0?h0.e:0,p0=isChoi(a)&&((a.choi.cho&&find('choi',a.choi.cho))||spots(a).r[0]),mong=!p0?0:a.choi.slot==='toi'?1080:a.choi.slot==='sang'?600:anTruoc(a)?720:playAt(a.choi)[0];
+ let thang=tan&&p0&&mong-duong(a.choi,p0)-(tan+h0.tr)<90&&mong>=tan-150;
+ const ghe=!tan||thang?'':a.bua?.trua==='quan'&&tan+a.ngoai.tr>=640&&tan+a.ngoai.tr<=840?'trua':a.bua?.toi==='quan'&&!isChoi(a)&&tan+a.ngoai.tr>=1010&&tan+a.ngoai.tr<=1260?'toi':'';
  ev.push({s:W,e:W+30,n:'Dậy, uống nước, vệ sinh cá nhân'},{s:Z,e:bed,n:'Tắt màn hình, chuẩn bị đi ngủ'});
  if(isHoc(a)){const h=a.hoc,go=h.s-h.tr-h.som;
   take(go,h.s,{n:isOT(a)?(h.tr?'Đi tới chỗ làm':'Mở máy, chuẩn bị OT'):'Đi tới chỗ học',tone:1,steps:[...(h.tr?[[h.tr,'đi đường']]:[]),...(h.som?[[h.som,h.tr?'đến sớm, gửi xe, ổn định chỗ':'pha nước, mở việc cần làm']]:[])]});
   take(h.s,h.e,{n:isOT(a)?'Làm OT':'Giờ học',main:1,tone:1});
-  take(h.e,h.e+h.tr,{n:'Về nhà',tone:1});
+  if(!thang&&!ghe)take(h.e,h.e+h.tr,{n:'Về nhà',tone:1});
   if(isOT(a)&&a.sau==='nha'&&h.e+h.tr+30<=Z)take(h.e+h.tr,h.e+h.tr+30,{n:'Tắm rửa, nằm nghỉ cho lại sức',tone:2})}
- const xong=isOT(a)?a.hoc.e+a.hoc.tr:0,got={};let cost=[0,0,0],out=null;
+ const xong=thang?tan:isOT(a)?a.hoc.e+a.hoc.tr:0,got={};let cost=[0,0,0],out=null;
  if(isChoi(a)){const c=a.choi,p=(c.cho&&find('choi',c.cho))||spots(a).r[0],dl=dishes(a),d=c.an&&((c.mon&&find('an',c.mon))||dl[0]);
-  const eat=d?60:0,both=2*c.tr+eat;let play=c.hrs*60;
-  const want=c.slot==='toi'?(d?1080-c.tr:1185-c.tr):Math.max(W+75,(c.slot==='sang'?(d?eatAt.sang:690):(d?eatAt.chieu:1080))-play-c.tr);
+  const first=anTruoc(a),tr=duong(c,p),v=d&&venue(d,p.khu[0],first?(c.slot==='toi'?1080:720):eatAt[c.slot]),qua=d?(gan(v?.khu,p.khu[0])===3?10:20):0;
+  const eat=d?60+qua:0,both=2*tr+eat;let play=c.hrs*60;
+  const T=tour(a,p),het=T.reduce((s,x)=>s+toiDa(x)+15,-15);if(a.gu&&het<play)play=Math.max(45,het);
+  const want=thang?tan:c.slot==='toi'?(d?1080-tr:1185-tr):first?720-tr:Math.max(W+75,(c.slot==='sang'?(d?eatAt.sang:690):(d?eatAt.chieu:1080))-play-(d?qua:0)-tr);
   let s=near(want,both+play,xong);
-  const T=tour(a,p);
   if(s===null){const big=free1.map(([x,y])=>[Math.max(x,xong),y]).filter(x=>x[1]>x[0]).sort((x,y)=>y[1]-y[0]-x[1]+x[0])[0];play=big?Math.floor((big[1]-big[0]-both)/15)*15:0;
    if(play>=30){s=big[0];notes.push(`Buổi đi chơi được rút còn ${dur(play)} cho vừa ngày.`)}else notes.push('Ngày này không còn đủ chỗ cho buổi đi chơi. Bạn thử rút ngắn giờ hoặc đổi buổi.')}
   if(s!==null){
-   const first=c.slot==='toi',v=d&&venue(d,p.khu[0],eatAt[c.slot]);let q=s;
-   const ai=(x,f)=>nhom(a).length>1?nhom(a).flatMap((g,i)=>f(g,x)>0?[ten(a,i)]:[]):[],ride=(n)=>{if(c.tr)take(q,q+c.tr,{n,tone:4});q+=c.tr};
+   let q=s;
+   const ai=(x,f)=>nhom(a).length>1?nhom(a).flatMap((g,i)=>f(g,x)>0?[ten(a,i)]:[]):[],ride=(n)=>{if(tr)take(q,q+tr,{n,tone:4});q+=tr},sang2=n=>{if(d){take(q,q+qua,{n,tone:4});q+=qua}};
    while(T.length>1&&T.reduce((s,x)=>s+lau(x)+15,-15)>play)T.pop();
    const doPlay=()=>{const du=Math.max(0,Math.floor((play-T.reduce((s,x)=>s+lau(x)+15,-15))/T.length/5)*5),end=q+play;T.forEach((x,i)=>{
     if(i){take(q,q+15,{n:'Qua '+x.n,tone:4});q+=15}
@@ -365,18 +383,26 @@ function build(){
     if(!openAt(x.h,q,e))notes.push(`${x.n} mở ${x.h}, lệch với giờ đi. Nhớ kiểm tra lại hoặc đổi chỗ.`);q=e})};
    const doEat=()=>{if(!d)return;const k=q<600&&W<570?'sang':q<930?'trua':'toi';got[k]=d;take(q,q+60,{n:'Ăn '+thuong(d.n),main:1,tone:5,dish:d,ven:v,hop:ai(d,hopMon),sw:'mon'});
     if(v&&!openAt(v.h,q,q+45))notes.push(`${v.n} mở ${v.h}, lệch với giờ ăn. Bạn đổi món hoặc chọn quán khác nhé.`);q+=60};
-   ride('Di chuyển tới chỗ chơi');first?(doEat(),doPlay()):(doPlay(),doEat());ride('Về nhà');
+   ride(thang&&s===tan?`Đi thẳng từ chỗ ${isOT(a)?'làm':'học'}`:first&&d?'Đi ăn':'Đi tới '+p.n);first?(doEat(),sang2('Qua '+p.n),doPlay()):(doPlay(),sang2('Qua '+(v?.n||'quán ăn')),doEat());ride('Về nhà');
    out={p,d,v,T};for(const x of[...T,d])if(x){cost[0]+=x.lo??0;cost[1]+=x.hi??x.lo??0;if(x.lo===null)cost[2]=1}
    const K=kieng(a);if(d&&((K.veg&&!d.tag.includes('c'))||K.avoid.some(x=>d.tag.includes(x))))notes.push(`Món “${d.n}” có thứ ${nhom(a).length>1?'trong nhóm có người':'bạn'} muốn tránh. Bấm Đổi để lấy món khác.`);
   }}
+ if(thang&&!out&&!ev.some(e=>e.s===tan))take(tan,tan+h0.tr,{n:'Về nhà',tone:1});
  // các bữa còn lại
  const late=W>=570,share=late?{trua:.5,toi:.5}:{sang:.27,trua:.39,toi:.34},pack={};
  const plan=late?{trua:[W+30,W+30,870,45,'Bữa nửa buổi'],toi:[1110,1020,1290,45,'Ăn tối']}:{sang:[W+30,W+30,630,30,'Ăn sáng'],trua:[720,645,870,45,'Ăn trưa'],toi:[1110,1020,1290,45,'Ăn tối']};
  const en=a.diet?energy():{},how={},eaten=new Set(Object.values(got).map(d=>d.n));
- for(const k in plan){if(got[k])continue;const[w,lo,hi,n,name]=plan[k],mode=a.bua?.[k]||'';let d=null,v=null;
+ for(const k in plan){if(got[k]){if(ghe===k)take(tan,tan+h0.tr,{n:'Về nhà',tone:1});continue}const[w,lo,hi,n,name]=plan[k],mode=a.bua?.[k]||'';let d=null,v=null;
   if(mode==='quan'||mode==='ve'){const r=eatOut(a,k,mode,en.kcal&&en.kcal*share[k]*1.3,eaten);d=r[(a.swap['m'+k]||0)%r.length];
    if(d){eaten.add(d.n);const at=lo>w?lo:w;v=d.q.length?venue(d,a.ngoai.khu,at):null;got[k]=d;how[k]=mode;cost[0]+=d.lo??0;cost[1]+=d.hi??d.lo??0;if(d.lo===null)cost[2]=1;out??={}}}
   const pre=mode==='nau'?(k==='sang'?15:40):!d?0:mode==='ve'?30:a.ngoai.tr,post=d&&mode==='quan'?a.ngoai.tr:0,len=d&&mode==='quan'?Math.max(n,45):n;
+  // ăn sáng ở quán rồi đi chơi luôn
+  const di=k==='sang'&&d&&mode==='quan'&&ev.find(e=>/^Đi tới /.test(e.n)&&e.tone===4&&e.s<=720);
+  if(di&&free1.some(([x,y])=>x<=di.s-30-a.ngoai.tr&&y>=di.s)){take(di.s-30-a.ngoai.tr,di.s-30,{n:'Đi ra quán'});take(di.s-30,di.s,{n:name+': '+thuong(d.n),main:1,tone:5,dish:d,ven:v,f:'m'+k});continue}
+  // đi chơi về trễ mà tối ăn quán thì ăn xong mới về nhà
+  const ve=k==='toi'&&d&&mode==='quan'&&ev.find(e=>e.n==='Về nhà'&&e.tone===4&&e.s>=960&&e.s<=1200),n3=ve?ve.e-ve.s:0;
+  if(ve&&free1.some(([x,y])=>x===ve.e&&y>=Math.max(1035,ve.s)+15+len+n3)){ev.splice(ev.indexOf(ve),1);free1.find(x=>x[0]===ve.e)[0]=ve.s;if(ve.s<1035){take(ve.s,1035,{n:'Dạo loanh quanh cho tới giờ ăn',tone:4});ve.s=1035}take(ve.s,ve.s+15,{n:'Ghé quán ăn'});take(ve.s+15,ve.s+15+len,{n:name+': '+thuong(d.n),main:1,tone:5,dish:d,ven:v,f:'m'+k});take(ve.s+15+len,ve.s+15+len+n3,{n:'Về nhà',tone:4});continue}
+  if(ghe===k){const n2=pre+len+h0.tr;if(d&&!got[k+'x']&&free1.some(([x,y])=>x<=tan&&y>=tan+n2)){take(tan,tan+pre,{n:'Ghé quán ăn'});take(tan+pre,tan+pre+len,{n:name+': '+thuong(d.n),main:1,tone:5,dish:d,ven:v,f:'m'+k});take(tan+pre+len,tan+n2,{n:'Về nhà',tone:1});continue}take(tan,tan+h0.tr,{n:'Về nhà',tone:1})}
   let s=near(w-pre,pre+len+post,Math.min(lo,W+30)===W+30?W+30:lo-pre,hi+post);
   if(s!==null&&(pre||post)){
    if(mode==='nau')take(s,s+pre,{n:'Nấu '+(k==='sang'?'bữa sáng':k==='trua'?'bữa trưa':'bữa tối'),cook:k});
@@ -399,12 +425,13 @@ function build(){
   const sum=steps.reduce((p,q)=>p+q[1],0);let left=n;
   take(s,s+n,{n:name,main:1,tone:0,md:id,steps:steps.map((q,i)=>{const k=i===steps.length-1?left:Math.max(5,Math.round(n*q[1]/sum/5)*5);left-=k;return[k,q[0]]})})});
  // lấp chỗ trống
- const used=new Set();let prep=t.getDay()===0&&!free(add(t,1));
- for(const[s,e]of free1.slice().sort((p,q)=>p[0]-q[0])){const parts=e-s>150?Math.ceil((e-s)/120):1;let p=s;
-  for(let i=0;i<parts;i++){const q=i===parts-1?e:s+Math.round((e-s)*(i+1)/parts/15)*15,k=slotOf(p);
+ const used=new Set(a.moods.flatMap(k=>(GVIEC[MOODS[k].a[a.det[k].i]?.[0]]||'').split(' ')).filter(Boolean));let prep=t.getDay()===0&&!free(add(t,1));
+ for(const[s,e]of free1.slice().sort((p,q)=>p[0]-q[0])){const parts=e-s>270?2:1;let p=s;
+  for(let i=0;i<parts;i++){const q=i===parts-1?e:s+Math.round((e-s)/2/15)*15,k=slotOf(p),ranh=x=>`Rảnh ${dur(q-p)}, muốn thì ${x}`;
    if(q-p<25)ev.push({s:p,e:q,n:'Nghỉ một chút'});
-   else if(k==='toi'&&prep&&!a.swap['f'+p]){prep=false;ev.push({s:p,e:q,n:'Soạn đồ cho thứ Hai, rồi thư giãn',f:'f'+p})}
-   else{const P=!a.gu?FILL[k]:TRONG[k].map(([n,t])=>[n,hopGu(a.gu,t.split(' '))+rnd(a,n)%100/45]).filter(x=>x[1]>-1).sort((x,y)=>y[1]-x[1]).map(x=>x[0]);let j=((a.gu?0:a.seed+i)+(a.swap['f'+p]||0))%P.length,c=0;while(used.has(P[j])&&c++<P.length)j=(j+1)%P.length;used.add(P[j]);ev.push({s:p,e:q,n:P[j],f:'f'+p})}
+   else if(k==='toi'&&prep&&!a.swap['f'+p]){prep=false;ev.push({s:p,e:q,n:ranh('soạn đồ cho thứ Hai'),f:'f'+p})}
+   else{const P=TRONG[k].filter(([n])=>!(n==='đi dạo'&&(p>1230||isChoi(a)))&&!(/hình vừa chụp/.test(n)&&!isChoi(a))).map(([n,t])=>({n,t:t.split(' ').filter(Boolean),v:hopGu(a.gu,t.split(' '))+rnd(a,n)%100/45})).filter(x=>x.v>-1).sort((x,y)=>y.v-x.v);
+    const M=P.filter(x=>!used.has(x.n)&&!x.t.some(y=>used.has(y))),l=M.length?M:P,x=l[(a.swap['f'+p]||0)%l.length];used.add(x.n);x.t.forEach(y=>used.add(y));ev.push({s:p,e:q,n:ranh(x.n),f:'f'+p})}
    p=q}}
  ev.sort((p,q)=>p.s-q.s);
  // thực đơn và calo
@@ -435,7 +462,7 @@ const svg=k=>`<svg viewBox="0 0 24 24" aria-hidden="true">${I[k]}</svg>`;
 const IGU={cafe:'coffee',mua:'bag',anh:'cam',nt:'brush',vh:'tower',sach:'book',phim:'film',game:'game',tt:'run',vui:'coaster',thien:'leaf',thu:'paw',bep:'pot',dep:'spa',cong:'chip'},IM={hoc:'book',nghi:'moon',khoe:'run',thuong:'two',nha:'broom'};
 const gl=k=>`<span class="gl">${svg(k)}</span>`;
 // Cục Chán: vui từ 0 (chán rũ) tới 1 (hết chán)
-const cuc=(v,nhay)=>{const m=64+(v-.42)*-4,q=64+(v-.42)*30,e=2.2+v*4,tay=30-v*95;return`<svg class="cuc ${nhay?'nhay':''}" viewBox="0 0 120 112" role="img" aria-label="Cục Chán, pin ${Math.round(v*100)}%"><ellipse cx="60" cy="105" rx="${40-v*6}" ry="5" fill="var(--ink)" opacity=".1"/><g class="than" style="--b:color-mix(in oklab,light-dark(#a9bccb,#7f95a8),light-dark(#ffd166,#ffcf6b) ${Math.round(v*100)}%)"><g stroke="var(--b)" stroke-width="10" stroke-linecap="round"><path d="M24 70l-14 0" transform="rotate(${-tay} 24 70)"/><path d="M96 70l14 0" transform="rotate(${tay} 96 70)"/></g><path d="M60 ${26-v*10}C${88+v*4} ${26-v*10} 100 ${52-v*4} 101 80C102 99 88 104 60 104S18 99 19 80C20 ${52-v*4} ${32-v*4} ${26-v*10} 60 ${26-v*10}z" fill="var(--b)"/><path d="M60 ${28-v*10}c-2-8 4-12 10-10" fill="none" stroke="var(--b)" stroke-width="5" stroke-linecap="round"/><g fill="#24332f"><ellipse cx="46" cy="56" rx="4.500" ry="${e}"/><ellipse cx="74" cy="56" rx="4.500" ry="${e}"/></g><g fill="#f0935a" opacity="${(v*.75).toFixed(2)}"><ellipse cx="35" cy="67" rx="6" ry="4"/><ellipse cx="85" cy="67" rx="6" ry="4"/></g><path d="M48 ${m+8}Q60 ${q+8} 72 ${m+8}" fill="none" stroke="#24332f" stroke-width="3.500" stroke-linecap="round"/></g></svg>`};
+const cuc=(v,nhay)=>{const m=64+(v-.42)*-4,q=64+(v-.42)*30,e=2.2+v*4,tay=30-v*95;return`<svg class="cuc ${nhay?'nhay':''}" viewBox="0 0 120 112" role="img" aria-label="Cục Chán"><ellipse cx="60" cy="105" rx="${40-v*6}" ry="5" fill="var(--ink)" opacity=".1"/><g class="than" style="--b:color-mix(in oklab,light-dark(#a9bccb,#7f95a8),light-dark(#ffd166,#ffcf6b) ${Math.round(v*100)}%)"><g stroke="var(--b)" stroke-width="10" stroke-linecap="round"><path d="M24 70l-14 0" transform="rotate(${-tay} 24 70)"/><path d="M96 70l14 0" transform="rotate(${tay} 96 70)"/></g><path d="M60 ${26-v*10}C${88+v*4} ${26-v*10} 100 ${52-v*4} 101 80C102 99 88 104 60 104S18 99 19 80C20 ${52-v*4} ${32-v*4} ${26-v*10} 60 ${26-v*10}z" fill="var(--b)"/><path d="M60 ${28-v*10}c-2-8 4-12 10-10" fill="none" stroke="var(--b)" stroke-width="5" stroke-linecap="round"/><g fill="#24332f"><ellipse cx="46" cy="56" rx="4.500" ry="${e}"/><ellipse cx="74" cy="56" rx="4.500" ry="${e}"/></g><g fill="#f0935a" opacity="${(v*.75).toFixed(2)}"><ellipse cx="35" cy="67" rx="6" ry="4"/><ellipse cx="85" cy="67" rx="6" ry="4"/></g><path d="M48 ${m+8}Q60 ${q+8} 72 ${m+8}" fill="none" stroke="#24332f" stroke-width="3.500" stroke-linecap="round"/></g></svg>`};
 // Cục Chán nằm ườn ở trang đầu, chọc vào thì càm ràm
 const uon=`<svg viewBox="0 0 440 206" aria-hidden="true"><g class="b"><g fill="none" stroke="var(--than)" stroke-linecap="round"><path d="M398 178C426 176 432 158 424 146" stroke-width="26"/><path d="M118 40C108 16 124 4 142 10" stroke-width="12"/></g><path d="M20 206C10 112 52 34 124 34C184 34 214 72 230 112C268 96 336 98 376 128C410 154 416 184 412 206z" fill="var(--than)"/><g transform="rotate(-7 120 120)"><g fill="#24332f"><path d="M68 112h32a16 16 0 0 1-32 0zM138 112h32a16 16 0 0 1-32 0z"/></g><path d="M64 112h40M134 112h40" stroke="#24332f" stroke-width="5.500" stroke-linecap="round"/><g fill="#f0935a" opacity=".45"><ellipse cx="66" cy="142" rx="13" ry="8"/><ellipse cx="172" cy="142" rx="13" ry="8"/></g><path d="M106 150h27" stroke="#24332f" stroke-width="5.500" stroke-linecap="round"/></g><path d="M238 158C214 194 160 194 112 190" fill="none" stroke="color-mix(in oklab,var(--than),#24332f 13%)" stroke-width="27" stroke-linecap="round"/></g></svg>`;
 const CHOC=['Gì. Đang nằm.','Chọc nữa cũng vậy thôi.','Năm phút nữa. Năm phút của mình là hai tiếng.','Rảnh vậy thì chọn ngày đi, ngay dưới kìa.','Đau. À không, lười quá nên không thấy đau.','Thôi được rồi, đi. Mà bạn chọn chỗ nha.'];
@@ -513,7 +540,7 @@ const TU=['ra','ngu','sau']; // bước chỉ cần chạm một cái là đi ti
 const vui=()=>{const d=S.da||0;return .08+(S.step+d)/Math.max(1,steps().length+d)*.52};
 // câu Cục Chán nói trước mỗi câu hỏi, tùy câu trả lời vừa rồi
 function noi(id){const a=S.a,c=a.choi;
- if(id==='so')return'Cục Chán đây. Quẹt lẹ rồi mình nằm tiếp.';
+ if(id==='so')return'Quẹt 6 thẻ cho mình biết gu, khỏi gợi ý bậy.';
  if(id==='so2')return{cafe:'Cà phê hả? Một ly ngồi ba tiếng, biết liền.',tt:'Thích chạy nhảy á? Nghe thôi đã mệt.',vh:'Bảo tàng hả? Ừ thì cũng có máy lạnh.',thien:'Cây xanh hả? Nhớ mang thuốc muỗi.',anh:'Chụp hình hả? Thôi để mình cầm túi cho.',phim:'Nằm nhà xem phim? Đồng đội đây rồi.'}[a.gu.thich[0]]||'Không thích gì hết luôn? Hợp tính ghê.';
  if(id==='ra')return S.da?'Nhớ gu rồi. Lần sau khỏi hỏi, đỡ mệt.':'Lại là bạn à. Rồi, đi đâu?';
  if(id==='hoc')return isOT(a)?'OT cuối tuần? Sếp bạn có ổn không vậy.':'Cuối tuần còn đi học. Nể, mà mình không theo đâu.';
@@ -532,27 +559,27 @@ function viec(){const a=S.a,l=viecL(a,!S.het),r=S.het?l:l.filter((v,i)=>i<9||v.o
 function ask(){
  const st=steps(),id=st[S.step],a=S.a,t=cur(),c=a.choi;let q,h,ok=true;
  const trv=(act,v)=>`<fieldset><legend>Đi đường mất bao lâu một lượt?</legend><div class="row">${TR.map(n=>press(act,n,v===n,dur(n))).join('')}</div></fieldset>`;
- if(id==='so'){q='Bạn thích không?';h=deck('a')}
+ if(id==='so'){q='Thích vầy không?';h=deck('a')}
  else if(id==='so2'){q='Còn đồ ăn thì sao?';h=survey('a')}
  else if(id.startsWith('nm:')){q=`${ten(a,+id.slice(3)+1)} thèm món gì?`;h=survey(id.slice(3))}
  else if(id==='ngu'){ok=a.dem||a.nhom.length;q='Đi mấy mình?';h=`<div class="lng">${[1,2,3,4,5,6].map((n,i)=>press('ngu',n,0,`<span class="row" style="justify-content:center;gap:0">${[...Array(n)].map((_,j)=>cuc(.35+((j*3+n)%5)*.14).replace('class="cuc','style="width:'+(n>3?34:n>1?44:62)+'px" class="cuc')).join('')}</span>${n===1?'Một mình':n+' người'}`,'mt t'+i)).join('')}</div><p class="small">Đi từ hai người, mỗi người quẹt thẻ một lượt rồi app gộp thành một plan chung.</p>`}
  else if(id.startsWith('ng:')){const i=+id.slice(3),g=a.nhom[i],co=Object.keys(S.ban).filter(n=>!a.nhom.some(x=>x.ten===n));q=`Đưa máy cho ${g.ten.trim()?esc(g.ten.trim()):'người '+(i+2)} quẹt nào`;h=`${co.length?`<fieldset><legend>Người đã đi cùng</legend><div class="row">${co.map(n=>press('ban',n,0,esc(n))).join('')}</div></fieldset>`:''}<label for="ten">Tên gọi<input id="ten" maxlength="20" data-ten="${i}" value="${esc(g.ten)}" placeholder="Người ${i+2}"></label>${deck(''+i)}`}
  else if(id==='sau'){ok=a.sau;q='OT xong bạn muốn sao?';h=`<p>Bạn xong việc${a.hoc.tr?' và về tới nhà':''} khoảng ${hm(a.hoc.e+a.hoc.tr)}.</p><div class="opts">${oto('sau','nha',a.sau==='nha','moon','Ở nhà nghỉ ngơi','Tắm rửa, nằm nghỉ, rồi làm gì đó nhẹ nhàng','t2')}${oto('sau','choi',a.sau==='choi','moto','Đi chơi xả hơi','App chọn chỗ chơi và món ăn sau giờ OT','t4')}</div>`}
- else if(id==='ra'){ok=a.ra;q='Hôm nay bạn có ra đường không?';h=`<div class="opts">${[['nha','Không, ở nhà thôi','Học, nghỉ, dọn nhà, tập ở nhà'],['hoc','Có, đi học','App tính cả giờ đi lại'],['choi','Đi chơi một mình','App gợi ý chỗ chơi và món ăn'],['choin','Đi chơi với nhóm','Gộp ý cả nhóm thành một plan'],['ca2','Đi học rồi đi chơi','Xếp cả hai vào một ngày'],['ot','Phải OT','Nhập giờ OT, rồi tính ăn uống và nghỉ ngơi sau đó']].map((x,i)=>oto('ra',x[0],x[0]==='choin'?a.ra==='choi'&&!a.mot:a.ra===x[0]&&(x[0]!=='choi'||a.mot),['home','cap','moto','two','mix','clock'][i],x[1],x[2],'t'+[2,1,0,5,4,3][i])).join('')}</div>`}
+ else if(id==='ra'){ok=a.ra;q=`${WD[t.getDay()]} này bạn có ra đường không?`;h=`<div class="opts">${[['nha','Không, ở nhà thôi','Học, nghỉ, dọn nhà, tập ở nhà'],['hoc','Có, đi học','App tính cả giờ đi lại'],['choi','Đi chơi một mình','App gợi ý chỗ chơi và món ăn'],['choin','Đi chơi với nhóm','Gộp ý cả nhóm thành một plan'],['ca2','Đi học rồi đi chơi','Xếp cả hai vào một ngày'],['ot','Phải OT','Nhập giờ OT, rồi tính ăn uống và nghỉ ngơi sau đó']].map((x,i)=>oto('ra',x[0],x[0]==='choin'?a.ra==='choi'&&!a.mot:a.ra===x[0]&&(x[0]!=='choi'||a.mot),['home','cap','moto','two','mix','clock'][i],x[1],x[2],'t'+[2,1,0,5,4,3][i])).join('')}</div>`}
  else if(id==='hoc'){const H=a.hoc;ok=hocOk();const ot=isOT(a);q=ot?'Bạn OT từ mấy giờ tới mấy giờ?':'Bạn học từ mấy giờ tới mấy giờ?';h=`<p class="cau">Mình ${ot?'OT':'học'} từ <input type="time" id="hs" data-h="s" aria-label="${ot?'Bắt đầu':'Vào học'}" value="${hm(H.s)}"> tới <input type="time" id="he" data-h="e" aria-label="${ot?'Kết thúc':'Tan học'}" value="${hm(H.e)}">, ${ot?'làm':'đi đường'} ${MENH('htr',[...(ot?[[0,'ở nhà']]:[]),...TR.map(n=>[n,(ot?'cách nhà ':'')+dur(n)])],H.tr,'Đi đường một lượt')}, muốn tới ${MENH('hsom',[[0,'vừa kịp giờ'],...[5,10,15,30].map(n=>[n,'sớm '+n+' phút'])],H.som,'Tới sớm')}.</p><p class="out box" id="hout" aria-live="polite">${hocOut()}</p>`}
  else if(id==='cho'){const{r,wide}=spots(a),dl=dishes(a);q='Đi chỗ nào, ăn món gì?';const khu=[...new Set(L.choi.map(x=>x.khu[0]))].filter(k=>k&&k!=='Nhiều nơi').sort((x,y)=>x.localeCompare(y,'vi',{numeric:true}));
   const pick=(L2,n,pg,act)=>{const s=[...Array(Math.min(4,L2.length))].map((_,i)=>L2[(pg*4+i)%L2.length]);const sel=L2.find(x=>x.n===n);if(sel&&!s.includes(sel))s.unshift(sel);return s.map((x,i)=>press(act,x.n,x.n===n,`${art(x.n,IC[x.c]||'ball',cats(act==='cho'?'choi':'an').indexOf(x.c)%6)}<b>${esc(x.n)}</b>${range(x.lo,x.hi,x.u)}${x.k?`, ${kc(kcal(x.k))} kcal`:''}<br>${hopAi(a,x,act==='cho'?hopCho:hopMon)}${act==='cho'&&laCafe(x)?`<b class="hop">Gọi thử: ${esc(nuocQuan(x,playAt(c)[0],a).n)}</b>`:''}<span>${esc(x.d)}${x.q?'<br>Ở '+esc(venue(x,find('choi',c.cho)?.khu[0]||c.khu,eatAt[c.slot]).n):x.adr?'<br>'+esc(x.adr):''}</span>`,'opt t'+cats(act==='cho'?'choi':'an').indexOf(x.c)%6)).join('')};
   h=`<p class="cau">${a.nhom.length?'Tụi mình':'Mình'} đi ${MENH('cslot',Object.entries(SLOT).map(([v,n])=>[v,n.toLowerCase()]),c.slot,'Vào lúc nào')}, chơi khoảng ${MENH('chrs',[1,1.5,2,3,4].map(n=>[n,dur(n*60)]),c.hrs,'Chơi trong bao lâu')}.</p>
   ${mo('kieuchoi','Đổi kiểu chơi, túi tiền, khu vực',c.muc.length?esc(c.muc.join(', ')):'',`<fieldset><legend>Đi để làm gì? Bỏ trống thì app chọn theo gu.</legend><div class="row">${cats('choi').map(k=>press('muc',k,c.muc.includes(k),k)).join('')}</div></fieldset>
   <p class="cau">Mỗi khoản ${MENH('tui',[[50,'tới 50 nghìn'],[150,'tới 150 nghìn'],[300,'tới 300 nghìn'],[0,'bao nhiêu cũng được']],c.tui,'Túi tiền cho mỗi khoản, một người')} một người, ở ${MENH('ckhu',[['','khu nào cũng được'],...khu.map(k=>[k,k])],c.khu,'Khu vực')}, đi đường ${MENH('ctr',TR.map(n=>[n,dur(n)]),c.tr,'Đi đường một lượt')}.</p>`)}
-  <fieldset><legend>Chỗ chơi</legend>${wide?`<p class="note" style="margin:0 0 10px">${wide}</p>`:''}<div class="pl">${pick(r,c.cho||r[0].n,c.pg,'cho')}</div>${r.length>4?'<button class="ic" data-a="pg">Xào bài, ra chỗ khác</button>':''}${(t=>t.length>1?`<p class="note">Để ai cũng được chiều, plan sẽ ghé: ${t.map(x=>esc(x.n)).join(', rồi ')}.</p>`:'')(tour(a,find('choi',c.cho)||r[0]))}</fieldset>
+  <fieldset><legend>Chỗ chơi</legend>${wide?`<p class="note" style="margin:0 0 10px">${wide}</p>`:''}<div class="pl">${pick(r,c.cho||r[0].n,c.pg,'cho')}</div>${r.length>4?'<button class="ic" data-a="pg">Xào bài, ra chỗ khác</button>':''}${(t=>t.length>1?`<p class="note">${a.nhom.length?'Để ai cũng được chiều, plan sẽ ghé':'Chỗ này đi nhanh hết, nên ghé luôn'}: ${t.map(x=>esc(x.n)).join(', rồi ')}.</p>`:'')(tour(a,find('choi',c.cho)||r[0]))}</fieldset>
   <fieldset><legend>Ăn ngoài luôn không?</legend><div class="row">${press('can',1,c.an,'Có, gợi ý món')}${press('can',0,!c.an,'Không, về nhà ăn')}</div></fieldset>
   ${c.an?`<label for="kieu">Thèm kiểu gì?<select id="kieu" data-c="kieu"><option value="">Gì cũng được</option>${cats('an').map(k=>`<option ${c.kieu===k?'selected':''}>${k}</option>`).join('')}</select></label><fieldset><legend>Món ăn</legend><div class="pl">${pick(dl,c.mon||dl[0]?.n,c.pm,'mon1')}</div>${dl.length>4?'<button class="ic" data-a="pm">Xào bài, ra món khác</button>':''}</fieldset>`:''}`}
  else if(id==='viec'){q=isOT(a)?'OT xong, ở nhà làm gì?':a.ra==='nha'?'Ở nhà thì làm gì?':'Thời gian còn lại làm gì đây?';h=`<p>Chọn một hoặc hai việc. <button class="ic" data-a="luck">Lười nghĩ, bốc giúp tôi</button></p>${viec()}`}
- else{a.bua??=isChoi(a)?{sang:'nau',trua:'quan',toi:'nau'}:{sang:'nau',trua:'nau',toi:'nau'};const b=S.body,o=a.ngoai,B=a.bua,all=B&&['nau','quan','ve'].find(m=>Object.values(B).every(x=>x===m)),any=B&&Object.values(B).some(x=>x!=='nau'),khu=[...new Set(L.an.flatMap(x=>x.khu))].filter(k=>k&&k!=='Nhiều nơi').sort((x,y)=>x.localeCompare(y,'vi',{numeric:true}));q='Hôm nay tự nấu hay ăn ngoài?';ok=!a.diet||!!energy().ok;
+ else{a.bua??={sang:'nau',trua:'nau',toi:'nau'};const b=S.body,o=a.ngoai,B=a.bua,all=B&&['nau','quan','ve'].find(m=>Object.values(B).every(x=>x===m)),any=B&&Object.values(B).some(x=>x!=='nau'),khu=[...new Set(L.an.flatMap(x=>x.khu))].filter(k=>k&&k!=='Nhiều nơi').sort((x,y)=>x.localeCompare(y,'vi',{numeric:true}));q=isChoi(a)&&c.an?`Còn mấy bữa kia ăn sao?`:'Tự nấu hay ăn ngoài?';ok=!a.diet||!!energy().ok;
   h=`<div class="opts">${[['nau','Tự nấu','App chọn món dễ làm và chừa giờ nấu','t0','pot'],['quan','Đi ăn tại quán','Có tên quán, địa chỉ và giờ đi đường','t3','bowl'],['ve','Đặt mang về','Ăn tại nhà, app chừa giờ chờ giao','t1','bag'],['rieng','Mỗi bữa một kiểu','Tự chỉnh sáng, trưa, tối','t4','mix']].map(x=>oto('cach',x[0],B&&(all||'rieng')===x[0],x[4],x[1],x[2],x[3])).join('')}</div>
   ${B&&!all?`<p class="cau">Sáng ${kSel('sang',B.sang)}, trưa ${kSel('trua',B.trua)}, tối ${kSel('toi',B.toi)}.</p>`:''}
-  ${isChoi(a)&&c.an?`<p class="note">Bữa ăn lúc đi chơi đã có lo riêng, các bữa còn lại theo lựa chọn ở đây.</p>`:''}
+  ${isChoi(a)&&c.an?`<p class="note">Bữa ${c.slot==='sang'||c.slot==='chieu'&&anTruoc(a)?'trưa':'tối'} bạn ăn lúc đi chơi rồi, nên chỗ này chỉ tính các bữa khác.${c.slot==='chieu'?anTruoc(a)?' Ăn trưa ở quán xong đi chơi luôn.':' Muốn ăn trưa rồi đi chơi luôn thì chọn trưa ăn tại quán.':''}</p>`:''}
   ${any?mo('quan','Túi tiền, kiểu món, khu quán','',`<p class="cau">Mỗi bữa ${MENH('ntui',[[50,'tới 50 nghìn'],[100,'tới 100 nghìn'],[150,'tới 150 nghìn'],[0,'bao nhiêu cũng được']],o.tui,'Túi tiền mỗi bữa')}, thèm ${MENH('nkieu',[['','gì cũng được'],...cats('an').filter(k=>!PHU.includes(k)).map(k=>[k,k.toLowerCase()])],o.kieu,'Thèm kiểu gì')}, quán ở ${MENH('nkhu',[['','khu nào cũng được'],...khu.map(k=>[k,k])],o.khu,'Quán ở khu nào')}${Object.values(B).includes('quan')?`, đi mất ${MENH('ntr',[5,10,15,20,30,45].map(n=>[n,dur(n)]),o.tr,'Đi ra quán')}`:''}.</p>`):''}
   ${isChoi(a)?mo('viec','Thêm việc cho giờ rảnh',a.moods.length?'Đã chọn '+a.moods.length:'Không chọn cũng được',viec()):''}
   ${mo('them','Giờ ngủ, chế độ ăn',`${hm(a.wake)} – ${hm(a.sleep)}${a.diet?', có tính calo':''}`,`<p class="cau">Dậy lúc ${MENH('wake',[330,360,390,420,450,480,510,540,570,600,630].map(v=>[v,hm(v)]),a.wake,'Thức dậy')}, đi ngủ lúc ${MENH('sleep',[1290,1320,1350,1380,1410,1440].map(v=>[v,hm(v)]),a.sleep,'Đi ngủ')}.</p>${isHoc(a)?`<p class="note">Bạn cần rời nhà lúc ${hm(a.hoc.s-a.hoc.tr-a.hoc.som)}. Nếu chọn dậy trễ quá, app sẽ tự kéo giờ dậy sớm lại.</p>`:''}
@@ -561,16 +588,16 @@ function ask(){
   <label for="act">Mức vận động thường ngày<select id="act" data-b="act">${ACT.map(o=>`<option value="${o[0]}" ${+b.act===o[0]?'selected':''}>${o[1]}</option>`).join('')}</select></label>
   <fieldset><legend>Mục tiêu</legend><div class="row">${[['giam','Giảm cân nhẹ'],['giu','Giữ cân'],['tang','Tăng cân nhẹ']].map(o=>press('goal',o[0],b.goal===o[0],o[1])).join('')}</div></fieldset><div class="out box" id="tdee" aria-live="polite">${tdee()}</div>`:''}`)}${ok?'':'<p class="note">Điền đủ chiều cao, cân nặng ở trên, hoặc chọn “Không, ăn là để vui” để xếp lịch.</p>'}`}
  return `<div class="w"><div class="ask" data-p="${S.step%4}"><div class="row sp"><b>${WD[t.getDay()]}, ${t.getDate()}/${t.getMonth()+1}/2027</b><button class="alt" data-a="tab" data-v="home">Về lịch</button></div>
- <div class="noi">${cuc(vui(),S.nhay)}<div class="bong"><span class="chan">Pin ${Math.round(vui()*100)}%</span>${noi(id)?`<p>${noi(id)}</p>`:''}<h2 tabindex="-1">${q}</h2></div></div>
+ <div class="noi">${cuc(vui(),S.nhay)}<div class="bong"><span class="chan">Câu ${S.step+1+(S.da||0)}/${steps().length+(S.da||0)}</span>${noi(id)?`<p>${noi(id)}</p>`:''}<h2 tabindex="-1">${q}</h2></div></div>
  ${h}${S.step||ok||!TU.includes(id)?`<div class="day">${S.step?'<button class="alt" data-a="back">Quay lại</button>':''}<button class="go" ${!ok&&TU.includes(id)?'hidden':''} id="fwd" data-a="fwd" ${ok?'':'disabled'}>${id==='bua'?'Xếp lịch cho tôi':(id==='so'||id.startsWith('ng:'))&&(S.the||0)<theGu().length?(S.the?'Đủ rồi, tiếp thôi':'Bỏ qua'):id==='so2'&&!a.gu.kieu.length||id==='viec'&&!a.moods.length?'Bỏ qua':'Tiếp tục'}</button></div>`:''}</div></div>`;
 }
 function tdee(){const e=energy();return(e.kcal?`<div class="num">${kc(e.kcal)} kcal</div><p>là mức gợi ý cho hôm nay. TDEE của bạn khoảng ${kc(e.tdee)}, BMR khoảng ${kc(e.bmr)}.</p>`:'')+(e.msg?`<p>${e.msg}</p>`:'')+'<p class="small">Đây là ước tính. Nếu đang mang thai, cho con bú hoặc có bệnh nền, hãy theo hướng dẫn của bác sĩ.</p>'}
 // việc chính (cần tick) và việc lặt vặt (thu gọn)
-const chinh=e=>e.main||e.meal||e.uong,vat=e=>!chinh(e)&&(e.f?.[0]==='f'||/^(Nghỉ một chút|Dậy,|Tắt màn)/.test(e.n));
+const chinh=e=>e.main||e.meal,vat=e=>!chinh(e)&&!e.uong&&(e.f?.[0]==='f'||/^(Nghỉ một chút|Dậy,|Tắt màn)/.test(e.n));
 const thach=a=>{const P=[...THACH[a.ra==='nha'?'nha':'ra'],...THACH.hai];return P[(a.seed+cur().getDate()*5+cur().getMonth()*3+(a.swap.thach||0))%P.length]};
 const xongViec=p=>[p.ev.filter(e=>chinh(e)&&S.a.done[e.s]).length+(S.a.done.thach?1:0),p.ev.filter(chinh).length+1];
 const vuiXong=p=>{const[x,n]=xongViec(p);return .6+.4*x/n};
-const docChan=p=>{const n=Math.round(vuiXong(p)*100);return n<100?`Pin ${n}%. Xong cái nào thì tick cái đó.`:'Pin 100%. Giỏi. Giờ thì đi ngủ.'};
+const docChan=p=>{const[x,n]=xongViec(p);return x<n?`Xong ${x}/${n} việc. Làm tới đâu tick tới đó.`:'Xong hết rồi. Giờ thì đi ngủ.'};
 const nhe=()=>matchMedia('(prefers-reduced-motion:reduce)').matches;
 // máy quay ba ô, dừng ở ba điểm chính của lịch vừa xếp
 function quay(){if(nhe())return;const p=build(),E=p.ev.filter(e=>e.main).map(e=>e.n.replace(/^Ăn (sáng: |trưa: |tối: )?/,'')),M=p.meals.filter(m=>m.k!=='uong').map(m=>m.n),V=[...new Set([...E,...M])].slice(0,3);while(V.length<3)V.push('Nghỉ ngơi');V.forEach((v,i)=>V[i]=v[0].toUpperCase()+v.slice(1));
@@ -581,7 +608,7 @@ function giay(o=document.body){if(nhe())return;const d=document.createElement('d
 // màn ăn mừng khi xong hết việc trong ngày
 const khoe=()=>{const p=build(),V=p.ev.filter(e=>e.place||e.dish||e.md).map(e=>e.place?e.place.n:e.dish?e.dish.n:e.n);return`Hôm nay mình làm hết đống này: ${V.join(', ')}. Khuyến mãi thêm: ${thuong(thach(S.a))}. Tới lượt bạn đó. (Lịch từ app Đừng chán nữa)`};
 function mung(){const p=build(),d=document.getElementById('mung'),n=Object.values(S.plans).filter(x=>x.xong).length,[,v]=xongViec(p);
- d.innerHTML=`<div class="box">${cuc(1)}<h2 tabindex="-1" autofocus>Ủa, xong hết thật hả?</h2><p>${v} việc, tính luôn vụ “${esc(thuong(thach(S.a)))}”. Mình tưởng bạn bỏ ngang từ trưa rồi.</p><p class="small">${n===1?'Lần đầu trong năm 2027. Mở hàng đẹp.':`Lần thứ ${n} trong năm 2027. Coi chừng ghiền.`}</p><div class="row" style="justify-content:center"><button class="go" data-a="khoe" id="khoe">Khoe liền</button><button class="alt" data-a="dong">Thôi, đi ngủ</button></div></div>`;
+ d.innerHTML=`<div class="box">${cuc(1)}<h2 tabindex="-1" autofocus>Ủa, xong hết thật hả?</h2><p>${v} việc, tính luôn vụ “${esc(thuong(thach(S.a)))}”. ${D(cur().getMonth()+1,cur().getDate())-new Date()>432e5?'Mà chưa tới ngày đó mà, tua nhanh dữ.':'Mình tưởng bạn bỏ ngang từ trưa rồi.'}</p><p class="small">${n===1?'Lần đầu trong năm 2027. Mở hàng đẹp.':`Lần thứ ${n} trong năm 2027. Coi chừng ghiền.`}</p><div class="row" style="justify-content:center"><button class="go" data-a="khoe" id="khoe">Khoe liền</button><button class="alt" data-a="dong">Thôi, đi ngủ</button></div></div>`;
  if(!d.open)d.showModal();giay(d)}
 // gọi sau mỗi lần tick: cập nhật Cục Chán, đủ hết thì ăn mừng
 function tick(vua){const p=build(),x=vuiXong(p)>.999,cu=S.a.xong;S.a.xong=x?1:0;keep();document.getElementById('meo').innerHTML=cuc(vuiXong(p),vua);document.getElementById('dochan').textContent=docChan(p);if(x&&!cu)mung()}
@@ -592,14 +619,14 @@ function the(e,p,to){const x=e.place,d=e.dish,m=e.meal&&p.meals.find(q=>q.k===e.
 function result(){
  const p=build(),t=cur(),a=S.a,l=lunar(t),lab={sang:'Sáng',trua:p.W>=570?'Nửa buổi':'Trưa',trai:'Trái cây tráng miệng',toi:'Tối',uong:'Đồ uống'},sum=p.meals.reduce((s,m)=>s+m.kcal,0),kid=a.diet&&!p.en.kcal;
  const what=[{nha:'Ở nhà',hoc:'Đi học',choi:'Đi chơi',ca2:'Đi học, đi chơi',ot:a.sau==='choi'?'OT, rồi đi chơi':'OT, rồi nghỉ ngơi'}[a.ra]+(isChoi(a)&&a.nhom?.length?` ${a.nhom.length+1} người`:''),...a.moods.map(m=>MOODS[m].n)].join(', ');
- const H=p.ev.filter(e=>e.place||e.dish||e.md||e.meal&&e.meal!=='sang'),cA=e=>anh(e.dish?.n||p.meals.find(m=>m.k===e.meal)?.n),lon=H.find(e=>e.place)||H.find(cA)||H.find(e=>e.md)||H[0],N=H.filter(e=>e!==lon);
+ const H=p.ev.filter(e=>e.place||e.dish&&e.f!=='msang'||e.md||!isChoi(a)&&e.meal&&e.meal!=='sang'),cA=e=>anh(e.dish?.n||p.meals.find(m=>m.k===e.meal)?.n),lon=isChoi(a)&&H.some(e=>e.place)?H[0]:H.find(cA)||H.find(e=>e.md)||H[0],N=H.filter(e=>e!==lon);
  return `<div class="w sec"><div class="row sp"><div class="noi"><span id="meo">${cuc(vuiXong(p),1)}</span><div><h1 tabindex="-1">${WD[t.getDay()]}, ${t.getDate()} tháng ${t.getMonth()+1}</h1><p>Âm lịch ${l[0]}/${l[1]}. ${what}.</p><p class="chan" id="dochan">${docChan(p)}</p></div></div><div class="row nut"><button class="go" data-a="mix">Lắc lại</button>${S.cu?'<button class="alt" data-a="lay">Lấy lại lịch cũ</button>':''}<button class="alt" data-a="edit">Sửa</button><button class="alt" data-a="copy" id="copy">Chép lịch</button></div></div>
- ${(l=>p.notes.length>1?`<div style="margin-top:14px">${mo('luuy',p.notes.length+' lưu ý cho hôm nay','',`<div>${l}</div>`)}</div>`:l)(p.notes.map(n=>`<p class="note">${esc(n)}</p>`).join(''))}
- <h2 style="margin-top:22px">${isChoi(a)?'Hôm nay đi đâu, ăn gì':'Hôm nay làm gì, ăn gì'}</h2>
+ ${(l=>p.notes.length>1?`<div style="margin-top:14px">${mo('luuy',p.notes.length+' lưu ý','',`<div>${l}</div>`)}</div>`:l)(p.notes.map(n=>`<p class="note">${esc(n)}</p>`).join(''))}
+ <h2 style="margin-top:22px">${isChoi(a)?'Đi đâu, ăn gì':'Làm gì, ăn gì'}</h2>
  <div class="hom le${N.length%6}">${lon?the(lon,p,1):''}${N.map(e=>the(e,p)).join('')}</div>
- <div class="thach t3 ${a.done.thach?'done':''}">${cuc(a.done.thach?1:.5,S.nhayT)}<div><span class="small">Kèo hôm nay</span><b>${thach(a)}</b></div><div class="row"><button class="go" data-a="thach">${a.done.thach?'Khoan, chưa':'Xong kèo'}</button>${a.done.thach?'':'<button class="alt" data-a="swap" data-v="thach">Đổi</button>'}</div></div>
- <div class="res" style="margin-top:20px"><section class="box"><div class="row sp"><h2>Theo giờ</h2><button class="ic" data-a="vat">${S.vat?'Ẩn':'Hiện'} ${p.ev.filter(vat).length} việc lặt vặt</button></div><ol class="tl">${p.ev.filter(e=>S.vat||!vat(e)).map(e=>{const m=e.meal&&p.meals.find(x=>x.k===e.meal),dn=a.done[e.s];return`<li class="${e.main?'m t'+e.tone:''} ${dn?'done':''}"><time>${hm(e.s)} – ${hm(e.e)}</time><div><div class="n">${esc(e.n)}${m?': '+esc(thuong(m.n)):''}</div>${e.uong&&!e.uong.quan?`<p class="small"><b>Khoảng ${hm(e.uong.at)}, uống:</b> ${esc(e.uong.n)}, hãng ${esc(e.uong.b)}</p>`:''}${e.steps?`<ul>${e.steps.map(s=>`<li><b>${dur(s[0])}</b> ${s[1]}</li>`).join('')}</ul>`:''}</div><div class="act">${e.f?.[0]==='f'?`<button class="ic" data-a="swap" data-v="${e.f}" aria-label="Đổi ${esc(e.n)}">Đổi</button>`:''}${chinh(e)?`<label><input class="ck" type="checkbox" data-done="${e.s}" ${dn?'checked':''} aria-label="Xong: ${esc(e.n)}"></label>`:''}</div></li>`}).join('')}</ol></section>
- <section class="box"><h2>Ăn uống hôm nay</h2>${kid?`<p class="note">${p.en.msg}</p>`:`<div class="tot t0"><span class="num">${kc(sum)}</span> kcal cả ngày${p.en.kcal?`<p class="small">Mức gợi ý của bạn là ${kc(p.en.kcal)} kcal. ${Math.abs(sum-p.en.kcal)<=p.en.kcal*.07?'Vừa vặn.':sum>p.en.kcal?`Dư khoảng ${kc(sum-p.en.kcal)}, thử bỏ đồ uống hoặc đổi món.`:`Còn dư chỗ khoảng ${kc(p.en.kcal-sum)}.`}</p><div class="bar"><i style="width:${Math.min(100,sum/p.en.kcal*100)}%"></i></div>${p.en.msg?`<p class="small">${p.en.msg}</p>`:''}`:'<p class="small">Tính theo khẩu phần thường của từng món.</p>'}</div>`}
+ <div class="thach t3 ${a.done.thach?'done':''}">${cuc(a.done.thach?1:.5,S.nhayT)}<div><span class="small">Kèo thêm cho vui</span><b>${thach(a)}</b></div><div class="row"><button class="go" data-a="thach">${a.done.thach?'Khoan, chưa':'Xong kèo'}</button>${a.done.thach?'':'<button class="alt" data-a="swap" data-v="thach">Đổi</button>'}</div></div>
+ <div class="res" style="margin-top:20px"><section class="box"><div class="row sp"><h2>Theo giờ</h2><button class="ic" data-a="vat">${S.vat?'Ẩn':'Hiện'} ${p.ev.filter(vat).length} việc lặt vặt</button></div><ol class="tl">${p.ev.filter(e=>S.vat||!vat(e)).map(e=>{const m=e.meal&&p.meals.find(x=>x.k===e.meal),dn=a.done[e.s];return`<li class="${e.main?'m t'+e.tone:''} ${dn?'done':''}"><time>${hm(e.s)} – ${hm(e.e)}</time><div><div class="n">${esc(e.n)}${m?': '+esc(thuong(m.n)):''}</div>${e.uong&&!e.uong.quan?`<p class="small"><b>Khoảng ${hm(e.uong.at)}, đặt một ly:</b> ${esc(e.uong.n)}, hãng ${esc(e.uong.b)}</p>`:''}${e.steps?`<ul>${e.steps.map(s=>`<li><b>${dur(s[0])}</b> ${s[1]}</li>`).join('')}</ul>`:''}</div><div class="act">${e.f?.[0]==='f'?`<button class="ic" data-a="swap" data-v="${e.f}" aria-label="Đổi ${esc(e.n)}">Đổi</button>`:''}${chinh(e)?`<label><input class="ck" type="checkbox" data-done="${e.s}" ${dn?'checked':''} aria-label="Xong: ${esc(e.n)}"></label>`:''}</div></li>`}).join('')}</ol></section>
+ <section class="box"><h2>Ăn uống trong ngày</h2>${kid?`<p class="note">${p.en.msg}</p>`:`<div class="tot t0"><span class="num">${kc(sum)}</span> kcal cả ngày${p.en.kcal?`<p class="small">Mức gợi ý của bạn là ${kc(p.en.kcal)} kcal. ${Math.abs(sum-p.en.kcal)<=p.en.kcal*.07?'Vừa vặn.':sum>p.en.kcal?`Dư khoảng ${kc(sum-p.en.kcal)}, thử bỏ đồ uống hoặc đổi món.`:`Còn dư chỗ khoảng ${kc(p.en.kcal-sum)}.`}</p><div class="bar"><i style="width:${Math.min(100,sum/p.en.kcal*100)}%"></i></div>${p.en.msg?`<p class="small">${p.en.msg}</p>`:''}`:'<p class="small">Tính theo khẩu phần thường của từng món.</p>'}</div>`}
  <div style="margin-top:12px">${mo('bua','Chỉnh từng bữa, đồ uống','',p.meals.map(m=>`<div class="meal"><div><span class="small">${lab[m.k]}${m.out?', '+(m.how?CACH[m.how].toLowerCase():'ăn lúc đi chơi'):m.pack?', mang theo hoặc ăn ở căn tin':''}${m.quan?', gọi ở '+esc(m.b)+', menu quán có thể khác':m.b?`, hãng ${esc(m.b)}, khoảng ${hm(m.at)}`:''}</span><h3>${esc(m.n)}</h3>${kid?'':`<span class="small">Khoảng ${kc(m.kcal)} kcal${m.por!==1?`, ${String(m.por).replace('.',',')} suất`:''}${m.phan?', '+m.phan+(m.mua?', đang mùa':''):''}${m.pr?', '+m.pr.toLowerCase():''}</span>`}${BUA[m.k]&&!(m.out&&!m.how)?`<br>${kSel(m.k,a.bua?.[m.k],'r-')}`:''}</div><div>${m.out&&!m.how?'':`<button class="ic" data-a="swap" data-v="${m.k==='uong'||m.k==='trai'?m.k:'m'+m.k}" aria-label="Đổi ${lab[m.k]}">Đổi</button>`}${m.k==='uong'?'<button class="ic" data-a="bouong">Bỏ</button>':''}</div></div>`).join('')+(!a.boUong&&!p.meals.some(m=>m.k==='uong')?`<p class="small meal">${p.dcf?'Bạn đã đi cà phê, nên app không gợi ý thêm đồ uống.':'Không còn giờ rảnh trước 19:30, nên app không gợi ý đồ uống.'}</p>`:'')+(a.boUong?'<div class="meal"><span class="small">Hôm nay không uống thêm gì</span><button class="ic" data-a="bouong">Thêm đồ uống</button></div>':''),0)}</div>
  ${p.out?.T&&a.nhom.length?`<div class="tot t4"><b>Plan chung chiều ai?</b>${nhom(a).map((g,i)=>{const t=[...p.out.T.filter(x=>hopCho(g,x)>0),...(p.out.d&&hopMon(g,p.out.d)>0?[p.out.d]:[])].map(x=>x.n);return`<p class="small"><b>${esc(ten(a,i))}:</b> ${t.length?esc(t.join(', ')):g.thich.length||g.kieu.length?'chưa có điểm đúng ý, bạn thử bấm Đổi':'dễ tính, sao cũng được'}</p>`}).join('')}</div>`:''}
  ${p.out?`<div class="tot t3"><b>Chi phí dự kiến:</b> ${p.cost[0]===p.cost[1]?kc(p.cost[0]):kc(p.cost[0])+'–'+kc(p.cost[1])} nghìn một người<p class="small">Gồm chỗ chơi và các bữa ăn ngoài, chưa tính xe, phí giao, đồ uống và mua sắm.${p.cost[2]?' Có khoản chưa rõ giá.':''}</p></div>`:''}
